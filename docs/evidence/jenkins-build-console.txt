@@ -1,0 +1,356 @@
+﻿Started by an SCM change
+Checking out git file:///workspace/revamp-intern-devops-task into /var/jenkins_home/workspace/revamp-microservices-cicd@script/4e4d81c144ebbf3fa5022f1def06ad048f4a34f040d114b7877b01214515a599 to read Jenkinsfile
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/revamp-microservices-cicd@script/4e4d81c144ebbf3fa5022f1def06ad048f4a34f040d114b7877b01214515a599/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url file:///workspace/revamp-intern-devops-task # timeout=10
+Fetching upstream changes from file:///workspace/revamp-intern-devops-task
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- file:///workspace/revamp-intern-devops-task +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision c9689b7b4c998606151577e61b950c17211afd68 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f c9689b7b4c998606151577e61b950c17211afd68 # timeout=10
+Commit message: "Merge Jenkinsfile Tag fix into main"
+ > git rev-list --no-walk c524a9b9ff035419921448d4356b40c68f12dc21 # timeout=10
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/revamp-microservices-cicd
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/revamp-microservices-cicd/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url file:///workspace/revamp-intern-devops-task # timeout=10
+Fetching upstream changes from file:///workspace/revamp-intern-devops-task
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- file:///workspace/revamp-intern-devops-task +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision c9689b7b4c998606151577e61b950c17211afd68 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f c9689b7b4c998606151577e61b950c17211afd68 # timeout=10
+Commit message: "Merge Jenkinsfile Tag fix into main"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-05T15:09:37.496Z] Timeout set to expire in 30 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+[2026-12-05T15:09:37.595Z] The recommended git tool is: NONE
+[2026-12-05T15:09:37.595Z] No credentials specified
+[2026-12-05T15:09:37.596Z]  > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/revamp-microservices-cicd/.git # timeout=10
+[2026-12-05T15:09:37.599Z] Fetching changes from the remote Git repository
+[2026-12-05T15:09:37.601Z]  > git config remote.origin.url file:///workspace/revamp-intern-devops-task # timeout=10
+[2026-12-05T15:09:37.606Z] Fetching upstream changes from file:///workspace/revamp-intern-devops-task
+[2026-12-05T15:09:37.606Z]  > git --version # timeout=10
+[2026-12-05T15:09:37.609Z]  > git --version # 'git version 2.47.3'
+[2026-12-05T15:09:37.610Z]  > git fetch --tags --force --progress -- file:///workspace/revamp-intern-devops-task +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-05T15:09:37.715Z]  > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+[2026-12-05T15:09:37.719Z] Checking out Revision c9689b7b4c998606151577e61b950c17211afd68 (refs/remotes/origin/main)
+[2026-12-05T15:09:37.719Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-05T15:09:37.723Z]  > git checkout -f c9689b7b4c998606151577e61b950c17211afd68 # timeout=10
+[2026-12-05T15:09:37.729Z] Commit message: "Merge Jenkinsfile Tag fix into main"
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-05T15:09:38.057Z] + git rev-parse --short=7 HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] echo
+[2026-12-05T15:09:38.204Z] Image tag: 2-c9689b7  Deploy branch: true
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Validate)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] sh
+[2026-12-05T15:09:38.634Z] + set -eu
+[2026-12-05T15:09:38.634Z] + docker compose config --quiet
+[2026-12-05T15:09:38.634Z] + test -f services/user-service/Dockerfile
+[2026-12-05T15:09:38.634Z] + test -f services/user-service/package-lock.json
+[2026-12-05T15:09:38.634Z] + tar -cf - -C services/user-service src/index.js
+[2026-12-05T15:09:38.634Z] + docker run --rm -i -w /app node:24-alpine sh -c tar -xf - && node --check src/index.js
+[2026-12-05T15:09:39.188Z] + test -f services/product-service/Dockerfile
+[2026-12-05T15:09:39.188Z] + test -f services/product-service/package-lock.json
+[2026-12-05T15:09:39.188Z] + tar -cf - -C services/product-service src/index.js
+[2026-12-05T15:09:39.188Z] + docker run --rm -i -w /app node:24-alpine sh -c tar -xf - && node --check src/index.js
+[2026-12-05T15:09:39.739Z] + test -f services/order-service/Dockerfile
+[2026-12-05T15:09:39.740Z] + test -f services/order-service/package-lock.json
+[2026-12-05T15:09:39.740Z] + tar -cf - -C services/order-service src/index.js
+[2026-12-05T15:09:39.740Z] + docker run --rm -i -w /app node:24-alpine sh -c tar -xf - && node --check src/index.js
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build)
+[Pipeline] sh
+[2026-12-05T15:09:40.399Z] + set -eu
+[2026-12-05T15:09:40.399Z] + docker build --pull -t user-service:2-c9689b7 services/user-service
+[2026-12-05T15:09:40.399Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-05T15:09:40.399Z]             Install the buildx component to build images with BuildKit:
+[2026-12-05T15:09:40.399Z]             https://docs.docker.com/go/buildx/
+[2026-12-05T15:09:40.400Z] 
+[2026-12-05T15:09:40.400Z] Sending build context to Docker daemon  36.35kB[2026-12-05T15:09:40.400Z] 
+[2026-12-05T15:09:40.400Z] Step 1/9 : FROM node:24-alpine
+[2026-12-05T15:09:52.516Z] 24-alpine: Pulling from library/node
+[2026-12-05T15:09:53.663Z] Digest: sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+[2026-12-05T15:09:53.663Z] Status: Image is up to date for node:24-alpine
+[2026-12-05T15:09:53.663Z]  ---> c20202e30389
+[2026-12-05T15:09:53.663Z] Step 2/9 : WORKDIR /app
+[2026-12-05T15:09:53.663Z]  ---> Running in b99174905f12
+[2026-12-05T15:09:54.576Z]  ---> Removed intermediate container b99174905f12
+[2026-12-05T15:09:54.576Z]  ---> de66af082cb5
+[2026-12-05T15:09:54.576Z] Step 3/9 : ENV NODE_ENV=production
+[2026-12-05T15:09:54.576Z]  ---> Running in 04f46e4b8625
+[2026-12-05T15:09:53.038Z]  ---> Removed intermediate container 04f46e4b8625
+[2026-12-05T15:09:53.038Z]  ---> f40b784b61c2
+[2026-12-05T15:09:53.038Z] Step 4/9 : COPY package.json package-lock.json ./
+[2026-12-05T15:09:53.289Z]  ---> 90b61cdb121e
+[2026-12-05T15:09:53.289Z] Step 5/9 : RUN npm ci --omit=dev --no-audit --no-fund
+[2026-12-05T15:09:53.541Z]  ---> Running in db7e705fb211
+[2026-12-05T15:09:57.673Z] 
+[2026-12-05T15:09:57.673Z] added 65 packages in 4s
+[2026-12-05T15:09:57.925Z] [91mnpm notice
+[2026-12-05T15:09:57.925Z] npm notice New major version of npm available! 11.21.3 -> 12.2.3
+[2026-12-05T15:09:57.925Z] npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+[2026-12-05T15:09:57.925Z] npm notice To update run: npm install -g npm@12.2.3
+[2026-12-05T15:09:57.925Z] npm notice
+[2026-12-05T15:09:59.316Z] [0m ---> Removed intermediate container db7e705fb211
+[2026-12-05T15:09:59.316Z]  ---> 4bf503009e80
+[2026-12-05T15:09:59.316Z] Step 6/9 : COPY src ./src
+[2026-12-05T15:09:59.568Z]  ---> b781fb41fe3d
+[2026-12-05T15:09:59.568Z] Step 7/9 : USER node
+[2026-12-05T15:09:59.819Z]  ---> Running in 9feea587db9e
+[2026-12-05T15:10:00.371Z]  ---> Removed intermediate container 9feea587db9e
+[2026-12-05T15:10:00.371Z]  ---> 60661d3a2d34
+[2026-12-05T15:10:00.372Z] Step 8/9 : EXPOSE 3001
+[2026-12-05T15:10:00.372Z]  ---> Running in e7100487df4c
+[2026-12-05T15:10:00.924Z]  ---> Removed intermediate container e7100487df4c
+[2026-12-05T15:10:00.924Z]  ---> 066ec39df599
+[2026-12-05T15:10:00.924Z] Step 9/9 : CMD ["node", "src/index.js"]
+[2026-12-05T15:10:01.176Z]  ---> Running in db89204e25eb
+[2026-12-05T15:10:01.729Z]  ---> Removed intermediate container db89204e25eb
+[2026-12-05T15:10:01.729Z]  ---> 114b56f7afe6
+[2026-12-05T15:10:01.981Z] Successfully built 114b56f7afe6
+[2026-12-05T15:10:01.981Z] Successfully tagged user-service:2-c9689b7
+[2026-12-05T15:10:01.981Z] + docker build --pull -t product-service:2-c9689b7 services/product-service
+[2026-12-05T15:10:01.981Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-05T15:10:01.981Z]             Install the buildx component to build images with BuildKit:
+[2026-12-05T15:10:01.981Z]             https://docs.docker.com/go/buildx/
+[2026-12-05T15:10:01.981Z] 
+[2026-12-05T15:10:01.981Z] Sending build context to Docker daemon  36.35kB[2026-12-05T15:10:01.981Z] 
+[2026-12-05T15:10:01.981Z] Step 1/9 : FROM node:24-alpine
+[2026-12-05T15:10:05.216Z] 24-alpine: Pulling from library/node
+[2026-12-05T15:10:05.467Z] Digest: sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+[2026-12-05T15:10:05.467Z] Status: Image is up to date for node:24-alpine
+[2026-12-05T15:10:05.467Z]  ---> c20202e30389
+[2026-12-05T15:10:05.467Z] Step 2/9 : WORKDIR /app
+[2026-12-05T15:10:05.467Z]  ---> Using cache
+[2026-12-05T15:10:05.467Z]  ---> de66af082cb5
+[2026-12-05T15:10:05.467Z] Step 3/9 : ENV NODE_ENV=production
+[2026-12-05T15:10:05.467Z]  ---> Using cache
+[2026-12-05T15:10:05.467Z]  ---> f40b784b61c2
+[2026-12-05T15:10:05.467Z] Step 4/9 : COPY package.json package-lock.json ./
+[2026-12-05T15:10:06.018Z]  ---> 7ab3f0456ee0
+[2026-12-05T15:10:06.019Z] Step 5/9 : RUN npm ci --omit=dev --no-audit --no-fund
+[2026-12-05T15:10:06.019Z]  ---> Running in b6f73df52fb6
+[2026-12-05T15:10:07.883Z] 
+[2026-12-05T15:10:07.883Z] added 65 packages in 2s
+[2026-12-05T15:10:07.883Z] [91mnpm notice
+[2026-12-05T15:10:07.883Z] npm notice New major version of npm available! 11.21.3 -> 12.2.3
+[2026-12-05T15:10:07.883Z] npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+[2026-12-05T15:10:07.883Z] npm notice To update run: npm install -g npm@12.2.3
+[2026-12-05T15:10:07.883Z] npm notice
+[2026-12-05T15:10:08.797Z] [0m ---> Removed intermediate container b6f73df52fb6
+[2026-12-05T15:10:08.797Z]  ---> e8b9d02d6c66
+[2026-12-05T15:10:08.797Z] Step 6/9 : COPY src ./src
+[2026-12-05T15:10:09.353Z]  ---> 1e4b7b0ddf16
+[2026-12-05T15:10:09.354Z] Step 7/9 : USER node
+[2026-12-05T15:10:09.354Z]  ---> Running in 46e8030e0d49
+[2026-12-05T15:10:09.906Z]  ---> Removed intermediate container 46e8030e0d49
+[2026-12-05T15:10:09.907Z]  ---> 2e81ac87e568
+[2026-12-05T15:10:09.907Z] Step 8/9 : EXPOSE 3002
+[2026-12-05T15:10:09.907Z]  ---> Running in f08b1f545d76
+[2026-12-05T15:10:10.460Z]  ---> Removed intermediate container f08b1f545d76
+[2026-12-05T15:10:10.460Z]  ---> 4cb7f3a14fdb
+[2026-12-05T15:10:10.460Z] Step 9/9 : CMD ["node", "src/index.js"]
+[2026-12-05T15:10:10.712Z]  ---> Running in 8ea6a7c1c7af
+[2026-12-05T15:10:11.267Z]  ---> Removed intermediate container 8ea6a7c1c7af
+[2026-12-05T15:10:11.267Z]  ---> c06d402ef9c1
+[2026-12-05T15:10:11.267Z] Successfully built c06d402ef9c1
+[2026-12-05T15:10:11.267Z] Successfully tagged product-service:2-c9689b7
+[2026-12-05T15:10:11.267Z] + docker build --pull -t order-service:2-c9689b7 services/order-service
+[2026-12-05T15:10:11.267Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-05T15:10:11.267Z]             Install the buildx component to build images with BuildKit:
+[2026-12-05T15:10:11.267Z]             https://docs.docker.com/go/buildx/
+[2026-12-05T15:10:11.267Z] 
+[2026-12-05T15:10:11.267Z] Sending build context to Docker daemon  36.35kB[2026-12-05T15:10:11.267Z] 
+[2026-12-05T15:10:11.267Z] Step 1/9 : FROM node:24-alpine
+[2026-12-05T15:10:13.757Z] 24-alpine: Pulling from library/node
+[2026-12-05T15:10:14.009Z] Digest: sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+[2026-12-05T15:10:14.009Z] Status: Image is up to date for node:24-alpine
+[2026-12-05T15:10:14.009Z]  ---> c20202e30389
+[2026-12-05T15:10:14.009Z] Step 2/9 : WORKDIR /app
+[2026-12-05T15:10:14.260Z]  ---> Using cache
+[2026-12-05T15:10:14.260Z]  ---> de66af082cb5
+[2026-12-05T15:10:14.260Z] Step 3/9 : ENV NODE_ENV=production
+[2026-12-05T15:10:14.260Z]  ---> Using cache
+[2026-12-05T15:10:14.260Z]  ---> f40b784b61c2
+[2026-12-05T15:10:14.260Z] Step 4/9 : COPY package.json package-lock.json ./
+[2026-12-05T15:10:14.511Z]  ---> a2f566cb124b
+[2026-12-05T15:10:14.511Z] Step 5/9 : RUN npm ci --omit=dev --no-audit --no-fund
+[2026-12-05T15:10:14.511Z]  ---> Running in b8bf4b8d5b9b
+[2026-12-05T15:10:16.379Z] 
+[2026-12-05T15:10:16.379Z] added 65 packages in 1s
+[2026-12-05T15:10:16.379Z] [91mnpm notice
+[2026-12-05T15:10:16.379Z] npm notice New major version of npm available! 11.21.3 -> 12.2.3
+[2026-12-05T15:10:16.379Z] npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+[2026-12-05T15:10:16.379Z] npm notice To update run: npm install -g npm@12.2.3
+[2026-12-05T15:10:16.379Z] npm notice
+[2026-12-05T15:10:17.291Z] [0m ---> Removed intermediate container b8bf4b8d5b9b
+[2026-12-05T15:10:17.291Z]  ---> 915237376d09
+[2026-12-05T15:10:17.291Z] Step 6/9 : COPY src ./src
+[2026-12-05T15:10:17.842Z]  ---> 7a7ae9e495ec
+[2026-12-05T15:10:17.842Z] Step 7/9 : USER node
+[2026-12-05T15:10:17.843Z]  ---> Running in 5059a89d0d4c
+[2026-12-05T15:10:18.395Z]  ---> Removed intermediate container 5059a89d0d4c
+[2026-12-05T15:10:18.395Z]  ---> 95e7e910eb29
+[2026-12-05T15:10:18.395Z] Step 8/9 : EXPOSE 3003
+[2026-12-05T15:10:18.395Z]  ---> Running in 0a26c8a3b0fa
+[2026-12-05T15:10:18.947Z]  ---> Removed intermediate container 0a26c8a3b0fa
+[2026-12-05T15:10:18.947Z]  ---> 01fae7890d39
+[2026-12-05T15:10:18.947Z] Step 9/9 : CMD ["node", "src/index.js"]
+[2026-12-05T15:10:18.947Z]  ---> Running in 6d3b273edf54
+[2026-12-05T15:10:19.499Z]  ---> Removed intermediate container 6d3b273edf54
+[2026-12-05T15:10:19.499Z]  ---> 2d998a0aec7f
+[2026-12-05T15:10:19.499Z] Successfully built 2d998a0aec7f
+[2026-12-05T15:10:19.500Z] Successfully tagged order-service:2-c9689b7
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Tag)
+[Pipeline] sh
+[2026-12-05T15:10:19.975Z] + set -eu
+[2026-12-05T15:10:19.976Z] + docker tag user-service:2-c9689b7 user-service:2-c9689b7
+[2026-12-05T15:10:19.976Z] + docker tag user-service:2-c9689b7 user-service:latest
+[2026-12-05T15:10:19.976Z] + docker tag product-service:2-c9689b7 product-service:2-c9689b7
+[2026-12-05T15:10:19.976Z] + docker tag product-service:2-c9689b7 product-service:latest
+[2026-12-05T15:10:19.976Z] + docker tag order-service:2-c9689b7 order-service:2-c9689b7
+[2026-12-05T15:10:20.227Z] + docker tag order-service:2-c9689b7 order-service:latest
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] sh
+[2026-12-05T15:10:20.628Z] + set -eu
+[2026-12-05T15:10:20.629Z] + NET_NAME=ci-2_app
+[2026-12-05T15:10:20.629Z] + docker network create ci-2_app
+[2026-12-05T15:10:20.629Z] + docker run -d --name ci-2-user --network ci-2_app --network-alias user-service -e PORT=3001 user-service:2-c9689b7
+[2026-12-05T15:10:20.629Z] b09ef55354897c2e9107fe18645fc1e18d7f44e17267cf163dda4f482520758a
+[2026-12-05T15:10:20.880Z] + docker run -d --name ci-2-product --network ci-2_app --network-alias product-service -e PORT=3002 product-service:2-c9689b7
+[2026-12-05T15:10:20.880Z] e7006397e429f9d63de51d26e90d11e124fd576f503f15a38ab6efa39ae17650
+[2026-12-05T15:10:21.131Z] + docker run -d --name ci-2-order --network ci-2_app --network-alias order-service -e PORT=3003 order-service:2-c9689b7
+[2026-12-05T15:10:21.169Z] ba3a9a301911a48fa887bf8437135b32b237700fa3b3bbf824b0eadda0ff4289
+[2026-12-05T15:10:21.169Z] + docker create --name ci-2-nginx --network ci-2_app --network-alias nginx nginx:1.30-alpine
+[2026-12-05T15:10:18.878Z] 3936a617be63d47bc0310944e21fdce9dae6d9c95091520d4f63e3c3260b88df
+[2026-12-05T15:10:18.878Z] + docker cp nginx/default.conf ci-2-nginx:/etc/nginx/conf.d/default.conf
+[2026-12-05T15:10:18.878Z] + docker start ci-2-nginx
+[2026-12-05T15:10:19.131Z] ci-2-nginx
+[2026-12-05T15:10:19.131Z] + docker run --rm --network ci-2_app alpine:3.20 sh -c 
+[2026-12-05T15:10:19.131Z]                         for i in $(seq 1 20); do
+[2026-12-05T15:10:19.131Z]                             wget -q -O /dev/null http://nginx/health && break
+[2026-12-05T15:10:19.131Z]                             sleep 1
+[2026-12-05T15:10:19.131Z]                         done
+[2026-12-05T15:10:19.131Z]                         for path in health api/users api/products api/orders; do
+[2026-12-05T15:10:19.131Z]                             echo "GET /$path"
+[2026-12-05T15:10:19.131Z]                             wget -q -O - "http://nginx/$path"
+[2026-12-05T15:10:19.131Z]                             echo
+[2026-12-05T15:10:19.131Z]                         done
+[2026-12-05T15:10:19.131Z]                         if wget -q -O /dev/null http://nginx/unknown; then
+[2026-12-05T15:10:19.131Z]                             echo "Expected 404 for /unknown" >&2
+[2026-12-05T15:10:19.131Z]                             exit 1
+[2026-12-05T15:10:19.131Z]                         fi
+[2026-12-05T15:10:19.132Z]                     
+[2026-12-05T15:10:19.132Z] Unable to find image 'alpine:3.20' locally
+[2026-12-05T15:10:21.623Z] 3.20: Pulling from library/alpine
+[2026-12-05T15:10:22.536Z] 25f1d6b1951a: Pulling fs layer
+[2026-12-05T15:10:23.883Z] 3a030ca3f633: Download complete
+[2026-12-05T15:10:23.883Z] d4050d56ebf2: Download complete
+[2026-12-05T15:10:26.369Z] 25f1d6b1951a: Download complete
+[2026-12-05T15:10:26.369Z] 25f1d6b1951a: Pull complete
+[2026-12-05T15:10:26.369Z] Digest: sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+[2026-12-05T15:10:26.369Z] Status: Downloaded newer image for alpine:3.20
+[2026-12-05T15:10:26.921Z] GET /health
+[2026-12-05T15:10:26.921Z] {"status":"ok","proxy":"nginx"}
+[2026-12-05T15:10:26.921Z] 
+[2026-12-05T15:10:26.921Z] GET /api/users
+[2026-12-05T15:10:26.921Z] [{"id":1,"name":"Asha","email":"asha@example.com"},{"id":2,"name":"Ravi","email":"ravi@example.com"}]
+[2026-12-05T15:10:26.921Z] GET /api/products
+[2026-12-05T15:10:26.921Z] [{"id":1,"name":"Keyboard","price":1500},{"id":2,"name":"Mouse","price":700}]
+[2026-12-05T15:10:26.921Z] GET /api/orders
+[2026-12-05T15:10:26.921Z] [{"id":1,"userId":1,"productId":2,"quantity":1},{"id":2,"userId":2,"productId":1,"quantity":3}]
+[2026-12-05T15:10:26.921Z] wget: server returned error: HTTP/1.1 404 Not Found
+Post stage
+[Pipeline] sh
+[2026-12-05T15:10:27.227Z] + docker rm -f ci-2-nginx ci-2-user ci-2-product ci-2-order
+[2026-12-05T15:10:27.779Z] + docker network rm ci-2_app
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Push to ECR)
+Stage "Push to ECR" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy to EC2)
+Stage "Deploy to EC2" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Verify)
+Stage "Verify" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] sh
+[2026-12-05T15:10:28.596Z] + docker image rm -f user-service:2-c9689b7 user-service:2-c9689b7
+[2026-12-05T15:10:28.596Z] + docker image rm -f product-service:2-c9689b7 product-service:2-c9689b7
+[2026-12-05T15:10:28.596Z] + docker image rm -f order-service:2-c9689b7 order-service:2-c9689b7
+[2026-12-05T15:10:28.596Z] + docker image prune -f
+[Pipeline] echo
+[2026-12-05T15:10:29.175Z] Pipeline succeeded for 2-c9689b7
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
+
