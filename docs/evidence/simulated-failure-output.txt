@@ -1,0 +1,59 @@
+﻿=== 1. BASELINE HEALTH ===
+NAME                                          IMAGE                   COMMAND                  SERVICE           CREATED              STATUS                        PORTS
+revamp-intern-devops-task-nginx-1             nginx:1.30-alpine       "/docker-entrypoint.…"   nginx             About a minute ago   Up 59 seconds (healthy)       0.0.0.0:8089->80/tcp, [::]:8089->80/tcp
+revamp-intern-devops-task-order-service-1     order-service:1.0.0     "docker-entrypoint.s…"   order-service     About a minute ago   Up About a minute (healthy)   3003/tcp
+revamp-intern-devops-task-product-service-1   product-service:1.0.0   "docker-entrypoint.s…"   product-service   About a minute ago   Up About a minute (healthy)   3002/tcp
+revamp-intern-devops-task-user-service-1      user-service:1.0.0      "docker-entrypoint.s…"   user-service      About a minute ago   Up About a minute (healthy)   3001/tcp
+
+http://nginx:80/api/orders = 1
+http://nginx:80/api/users = 1
+http://nginx:80/api/products = 1
+http://nginx:80/health = 1
+
+=== 2. SIMULATED OUTAGE: STOPPING user-service ===
+docker :  Container revamp-intern-devops-task-user-service-1 Stopping 
+At line:16 char:10
++ $log += (docker compose stop user-service 2>&1 | Out-String)
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container reva...ice-1 Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container revamp-intern-devops-task-user-service-1 Stopped 
+
+=== 3. SYMPTOMS DURING OUTAGE ===
+HTTP /api/users error: The operation has timed out.
+http://nginx:80/api/orders = 1
+http://nginx:80/api/users = 0
+http://nginx:80/api/products = 1
+http://nginx:80/health = 1
+
+--- Nginx Logs ---
+nginx-1  | 172.21.0.6 - - [05/Dec/2026:14:33:33 +0000] "GET /unknown HTTP/1.1" 404 153 "-" "Python-urllib/3.7" "-"
+nginx-1  | 172.21.0.6 - - [05/Dec/2026:14:34:14 +0000] "GET /nginx_status HTTP/1.1" 200 100 "-" "NGINX-Prometheus-Exporter/v1.3.0" "-"
+nginx-1  | 172.21.0.8 - - [05/Dec/2026:14:34:15 +0000] "GET /api/products HTTP/1.1" 200 77 "-" "Blackbox Exporter/0.25.0" "-"
+nginx-1  | 172.21.0.8 - - [05/Dec/2026:14:34:21 +0000] "GET /api/users HTTP/1.1" 200 101 "-" "Blackbox Exporter/0.25.0" "-"
+nginx-1  | 172.21.0.8 - - [05/Dec/2026:14:34:23 +0000] "GET /api/orders HTTP/1.1" 200 95 "-" "Blackbox Exporter/0.25.0" "-"
+nginx-1  | 172.21.0.6 - - [05/Dec/2026:14:34:29 +0000] "GET /nginx_status HTTP/1.1" 200 100 "-" "NGINX-Prometheus-Exporter/v1.3.0" "-"
+nginx-1  | 172.21.0.8 - - [05/Dec/2026:14:34:30 +0000] "GET /api/products HTTP/1.1" 200 77 "-" "Blackbox Exporter/0.25.0" "-"
+nginx-1  | 172.21.0.8 - - [05/Dec/2026:14:34:38 +0000] "GET /api/orders HTTP/1.1" 200 95 "-" "Blackbox Exporter/0.25.0" "-"
+nginx-1  | 172.21.0.8 - - [05/Dec/2026:14:34:39 +0000] "GET /api/users HTTP/1.1" 499 0 "-" "Blackbox Exporter/0.25.0" "-"
+nginx-1  | 172.21.0.6 - - [05/Dec/2026:14:34:41 +0000] "GET /nginx_status HTTP/1.1" 200 100 "-" "NGINX-Prometheus-Exporter/v1.3.0" "-"
+nginx-1  | 172.21.0.8 - - [05/Dec/2026:14:34:43 +0000] "GET /api/products HTTP/1.1" 200 77 "-" "Blackbox Exporter/0.25.0" "-"
+nginx-1  | 172.21.0.1 - - [05/Dec/2026:14:34:49 +0000] "GET /api/users HTTP/1.1" 499 0 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.10068" "-"
+
+=== 4. RECOVERY: STARTING user-service ===
+docker :  Container revamp-intern-devops-task-user-service-1 Starting 
+At line:31 char:10
++ $log += (docker compose start user-service 2>&1 | Out-String)
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container reva...ice-1 Starting :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container revamp-intern-devops-task-user-service-1 Started 
+
+HTTP /api/users after recovery: 200
+http://nginx:80/api/orders = 1
+http://nginx:80/api/users = 1
+http://nginx:80/api/products = 1
+http://nginx:80/health = 1
+

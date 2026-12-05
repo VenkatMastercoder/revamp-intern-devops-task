@@ -155,3 +155,60 @@ docker compose up -d --no-build --wait
 ```
 
 Earlier tags are listed in `releases.log` and in the ECR repositories.
+
+---
+
+## Infrastructure Automation (Terraform)
+
+The [`terraform/`](terraform) directory provisions the AWS footprint:
+- **3 Amazon ECR Repositories** (`user-service`, `product-service`, `order-service`) with `scan_on_push = true` and lifecycle rules
+- **1 Ubuntu 22.04 LTS EC2 Instance** (`user_data` installs Docker Engine, Docker Compose v2, AWS CLI v2, and initializes `/home/ubuntu/app`)
+- **IAM Role & Instance Profile** (`AmazonEC2ContainerRegistryReadOnly`) so EC2 pulls images from ECR without stored AWS keys
+- **Security Group** allowing app port `8080`, restricting SSH (`22`) to `allowed_ssh_cidr`, and restricting Grafana (`3000`) & Prometheus (`9090`) to `allowed_admin_cidr`
+- **Optional Monthly Budget Alert** (`create_budget_alert = true`)
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # Set allowed_ssh_cidr & allowed_admin_cidr to <YOUR_IP>/32
+terraform init
+terraform fmt -check -recursive
+terraform validate
+terraform plan -out=tfplan
+terraform apply tfplan
+```
+
+Validation output is recorded in [`docs/evidence/terraform-validate.txt`](docs/evidence/terraform-validate.txt).
+
+---
+
+## Monitoring, Logging & Troubleshooting
+
+Start the monitoring stack (Prometheus, Node Exporter, Blackbox Exporter, Nginx Exporter, Grafana) bound locally:
+
+```bash
+docker compose -f monitoring/docker-compose.monitoring.yml --env-file .env up -d
+```
+
+- **Grafana Dashboard (`Revamp Microservices & Host Monitoring`):** Auto-provisioned with Prometheus datasource displaying service availability (`probe_success`), HTTP probe latency, CPU %, memory %, and root disk usage %.
+- **Screenshots:** [`docs/screenshots/prometheus-targets.png`](docs/screenshots/prometheus-targets.png) and [`docs/screenshots/grafana-dashboard.png`](docs/screenshots/grafana-dashboard.png).
+- **Simulated Outage & RCA:** See [`docs/TROUBLESHOOTING_AND_RCA.md`](docs/TROUBLESHOOTING_AND_RCA.md) and [`docs/evidence/simulated-failure-output.txt`](docs/evidence/simulated-failure-output.txt).
+- **Deployment, Rollback & Deliverables:** See [`docs/DEPLOYMENT_AND_ROLLBACK.md`](docs/DEPLOYMENT_AND_ROLLBACK.md) and [`docs/DELIVERABLES_CHECKLIST.md`](docs/DELIVERABLES_CHECKLIST.md).
+
+---
+
+## Safe Resource Cleanup
+
+Remove all AWS resources after verification to prevent ongoing charges:
+
+```bash
+cd terraform
+terraform destroy
+```
+
+Stop local containers and volumes:
+
+```bash
+docker compose -f monitoring/docker-compose.monitoring.yml down -v
+docker compose -f jenkins/docker-compose.jenkins.yml down -v
+docker compose down -v
+```
