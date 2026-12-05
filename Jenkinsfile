@@ -103,8 +103,8 @@ pipeline {
                 sh '''
                     set -eu
                     for svc in $SERVICES; do
-                        docker tag "$svc:$IMAGE_TAG" "${REGISTRY}$svc:$IMAGE_TAG"
-                        docker tag "$svc:$IMAGE_TAG" "${REGISTRY}$svc:latest"
+                        docker tag "$svc:$IMAGE_TAG" "${REGISTRY:-}$svc:$IMAGE_TAG"
+                        docker tag "$svc:$IMAGE_TAG" "${REGISTRY:-}$svc:latest"
                     done
                 '''
             }
