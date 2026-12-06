@@ -1,0 +1,46 @@
+﻿=== S3 BUCKET VERIFICATION ===
+{
+    "Buckets": [
+        {
+            "Name": "revamp-devops-artifacts-757968054473",
+            "CreationDate": "2026-12-06T04:16:58+00:00",
+            "BucketArn": "arn:aws:s3:::revamp-devops-artifacts-757968054473"
+        }
+    ],
+    "Owner": {
+        "ID": "199678b13b71e846de10bb89ca3e8346c31c20dac0b1388f41368d30c9542aec"
+    },
+    "Prefix": null
+}
+
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+
+{
+    "Status": "Enabled"
+}
+
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "AES256"
+                },
+                "BucketKeyEnabled": false,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+

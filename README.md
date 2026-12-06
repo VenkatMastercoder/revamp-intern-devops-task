@@ -190,7 +190,8 @@ docker compose -f monitoring/docker-compose.monitoring.yml --env-file .env up -d
 ```
 
 - **Grafana Dashboard (`Revamp Microservices & Host Monitoring`):** Auto-provisioned with Prometheus datasource displaying service availability (`probe_success`), HTTP probe latency, CPU %, memory %, and root disk usage %.
-- **Screenshots:** [`docs/screenshots/prometheus-targets.png`](docs/screenshots/prometheus-targets.png) and [`docs/screenshots/grafana-dashboard.png`](docs/screenshots/grafana-dashboard.png).
+- **Screenshots:** [`docs/screenshots/ec2-prometheus-targets.png`](docs/screenshots/ec2-prometheus-targets.png), [`docs/screenshots/ec2-grafana-dashboard.png`](docs/screenshots/ec2-grafana-dashboard.png), [`docs/screenshots/prometheus-targets.png`](docs/screenshots/prometheus-targets.png), and [`docs/screenshots/grafana-dashboard.png`](docs/screenshots/grafana-dashboard.png).
+- **Live AWS Evidence:** [`docs/evidence/ec2-deployment-evidence.txt`](docs/evidence/ec2-deployment-evidence.txt) and [`docs/evidence/s3-bucket-evidence.txt`](docs/evidence/s3-bucket-evidence.txt).
 - **Simulated Outage & RCA:** See [`docs/TROUBLESHOOTING_AND_RCA.md`](docs/TROUBLESHOOTING_AND_RCA.md) and [`docs/evidence/simulated-failure-output.txt`](docs/evidence/simulated-failure-output.txt).
 - **Deployment, Rollback & Deliverables:** See [`docs/DEPLOYMENT_AND_ROLLBACK.md`](docs/DEPLOYMENT_AND_ROLLBACK.md) and [`docs/DELIVERABLES_CHECKLIST.md`](docs/DELIVERABLES_CHECKLIST.md).
 

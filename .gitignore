@@ -16,6 +16,7 @@ npm-debug.log*
 *.tfvars
 !*.tfvars.example
 *.tfplan
+tfplan
 
 # Jenkins & local monitoring data
 jenkins/jenkins_home/
