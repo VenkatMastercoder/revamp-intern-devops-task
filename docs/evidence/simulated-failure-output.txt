@@ -1,59 +1,68 @@
-﻿=== 1. BASELINE HEALTH ===
-NAME                                          IMAGE                   COMMAND                  SERVICE           CREATED              STATUS                        PORTS
-revamp-intern-devops-task-nginx-1             nginx:1.30-alpine       "/docker-entrypoint.…"   nginx             About a minute ago   Up 59 seconds (healthy)       0.0.0.0:8089->80/tcp, [::]:8089->80/tcp
-revamp-intern-devops-task-order-service-1     order-service:1.0.0     "docker-entrypoint.s…"   order-service     About a minute ago   Up About a minute (healthy)   3003/tcp
-revamp-intern-devops-task-product-service-1   product-service:1.0.0   "docker-entrypoint.s…"   product-service   About a minute ago   Up About a minute (healthy)   3002/tcp
-revamp-intern-devops-task-user-service-1      user-service:1.0.0      "docker-entrypoint.s…"   user-service      About a minute ago   Up About a minute (healthy)   3001/tcp
-
+﻿=== 1. BASELINE (EC2 UBUNTU) ===
+NAME                    IMAGE                                                                     COMMAND                  SERVICE           CREATED          STATUS                    PORTS
+app-nginx-1             nginx:1.30-alpine                                                         "/docker-entrypoint.…"   nginx             18 minutes ago   Up 18 minutes (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+app-order-service-1     757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/order-service:1.0.0     "docker-entrypoint.s…"   order-service     18 minutes ago   Up 18 minutes (healthy)   3003/tcp
+app-product-service-1   757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/product-service:1.0.0   "docker-entrypoint.s…"   product-service   18 minutes ago   Up 18 minutes (healthy)   3002/tcp
+app-user-service-1      757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/user-service:1.0.0      "docker-entrypoint.s…"   user-service      18 minutes ago   Up 18 minutes (healthy)   3001/tcp
+{"status":"ok","proxy":"nginx"}
+ [HTTP 200]
+[{"id":1,"name":"Asha","email":"asha@example.com"},{"id":2,"name":"Ravi","email":"ravi@example.com"}] [HTTP 200]
 http://nginx:80/api/orders = 1
-http://nginx:80/api/users = 1
 http://nginx:80/api/products = 1
+http://nginx:80/api/users = 1
 http://nginx:80/health = 1
 
-=== 2. SIMULATED OUTAGE: STOPPING user-service ===
-docker :  Container revamp-intern-devops-task-user-service-1 Stopping 
-At line:16 char:10
-+ $log += (docker compose stop user-service 2>&1 | Out-String)
-+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ( Container reva...ice-1 Stopping :String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
- Container revamp-intern-devops-task-user-service-1 Stopped 
+=== 2. INJECT FAILURE: STOP user-service ===
+ Container app-user-service-1 Stopping 
+ Container app-user-service-1 Stopped 
 
-=== 3. SYMPTOMS DURING OUTAGE ===
-HTTP /api/users error: The operation has timed out.
+=== 3. SYMPTOMS & DIAGNOSTICS DURING OUTAGE ===
+NAME                    IMAGE                                                                     COMMAND                  SERVICE           CREATED          STATUS                    PORTS
+app-nginx-1             nginx:1.30-alpine                                                         "/docker-entrypoint.…"   nginx             19 minutes ago   Up 19 minutes (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+app-order-service-1     757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/order-service:1.0.0     "docker-entrypoint.s…"   order-service     19 minutes ago   Up 19 minutes (healthy)   3003/tcp
+app-product-service-1   757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/product-service:1.0.0   "docker-entrypoint.s…"   product-service   19 minutes ago   Up 19 minutes (healthy)   3002/tcp
+curl: (28) Operation timed out after 5001 milliseconds with 0 bytes received
+
+--- Prometheus probe_success ---
 http://nginx:80/api/orders = 1
+http://nginx:80/api/products = 1
 http://nginx:80/api/users = 0
-http://nginx:80/api/products = 1
 http://nginx:80/health = 1
 
---- Nginx Logs ---
-nginx-1  | 172.21.0.6 - - [05/Dec/2026:14:33:33 +0000] "GET /unknown HTTP/1.1" 404 153 "-" "Python-urllib/3.7" "-"
-nginx-1  | 172.21.0.6 - - [05/Dec/2026:14:34:14 +0000] "GET /nginx_status HTTP/1.1" 200 100 "-" "NGINX-Prometheus-Exporter/v1.3.0" "-"
-nginx-1  | 172.21.0.8 - - [05/Dec/2026:14:34:15 +0000] "GET /api/products HTTP/1.1" 200 77 "-" "Blackbox Exporter/0.25.0" "-"
-nginx-1  | 172.21.0.8 - - [05/Dec/2026:14:34:21 +0000] "GET /api/users HTTP/1.1" 200 101 "-" "Blackbox Exporter/0.25.0" "-"
-nginx-1  | 172.21.0.8 - - [05/Dec/2026:14:34:23 +0000] "GET /api/orders HTTP/1.1" 200 95 "-" "Blackbox Exporter/0.25.0" "-"
-nginx-1  | 172.21.0.6 - - [05/Dec/2026:14:34:29 +0000] "GET /nginx_status HTTP/1.1" 200 100 "-" "NGINX-Prometheus-Exporter/v1.3.0" "-"
-nginx-1  | 172.21.0.8 - - [05/Dec/2026:14:34:30 +0000] "GET /api/products HTTP/1.1" 200 77 "-" "Blackbox Exporter/0.25.0" "-"
-nginx-1  | 172.21.0.8 - - [05/Dec/2026:14:34:38 +0000] "GET /api/orders HTTP/1.1" 200 95 "-" "Blackbox Exporter/0.25.0" "-"
-nginx-1  | 172.21.0.8 - - [05/Dec/2026:14:34:39 +0000] "GET /api/users HTTP/1.1" 499 0 "-" "Blackbox Exporter/0.25.0" "-"
-nginx-1  | 172.21.0.6 - - [05/Dec/2026:14:34:41 +0000] "GET /nginx_status HTTP/1.1" 200 100 "-" "NGINX-Prometheus-Exporter/v1.3.0" "-"
-nginx-1  | 172.21.0.8 - - [05/Dec/2026:14:34:43 +0000] "GET /api/products HTTP/1.1" 200 77 "-" "Blackbox Exporter/0.25.0" "-"
-nginx-1  | 172.21.0.1 - - [05/Dec/2026:14:34:49 +0000] "GET /api/users HTTP/1.1" 499 0 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.10068" "-"
+--- Nginx Reverse Proxy Logs (last 10) ---
+nginx-1  | 172.18.0.8 - - [06/Dec/2026:04:58:03 +0000] "GET /nginx_status HTTP/1.1" 200 103 "-" "NGINX-Prometheus-Exporter/v1.3.0" "-"
+nginx-1  | 172.18.0.6 - - [06/Dec/2026:04:58:05 +0000] "GET /api/products HTTP/1.1" 200 77 "-" "Blackbox Exporter/0.25.0" "-"
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:04:58:09 +0000] "GET /api/users HTTP/1.1" 200 101 "-" "curl/7.81.0" "-"
+nginx-1  | 172.18.0.6 - - [06/Dec/2026:04:58:15 +0000] "GET /api/users HTTP/1.1" 499 0 "-" "Blackbox Exporter/0.25.0" "-"
+nginx-1  | 172.18.0.6 - - [06/Dec/2026:04:58:16 +0000] "GET /api/orders HTTP/1.1" 200 95 "-" "Blackbox Exporter/0.25.0" "-"
+nginx-1  | 172.18.0.8 - - [06/Dec/2026:04:58:18 +0000] "GET /nginx_status HTTP/1.1" 200 103 "-" "NGINX-Prometheus-Exporter/v1.3.0" "-"
+nginx-1  | 172.18.0.6 - - [06/Dec/2026:04:58:20 +0000] "GET /api/products HTTP/1.1" 200 77 "-" "Blackbox Exporter/0.25.0" "-"
+nginx-1  | 172.18.0.6 - - [06/Dec/2026:04:58:30 +0000] "GET /api/users HTTP/1.1" 499 0 "-" "Blackbox Exporter/0.25.0" "-"
+nginx-1  | 172.18.0.6 - - [06/Dec/2026:04:58:31 +0000] "GET /api/orders HTTP/1.1" 200 95 "-" "Blackbox Exporter/0.25.0" "-"
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:04:58:31 +0000] "GET /api/users HTTP/1.1" 499 0 "-" "curl/7.81.0" "-"
 
-=== 4. RECOVERY: STARTING user-service ===
-docker :  Container revamp-intern-devops-task-user-service-1 Starting 
-At line:31 char:10
-+ $log += (docker compose start user-service 2>&1 | Out-String)
-+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ( Container reva...ice-1 Starting :String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
- Container revamp-intern-devops-task-user-service-1 Started 
+--- Linux Host & Docker Daemon Logs ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        20G  4.2G   16G  22% /
+               total        used        free      shared  buff/cache   available
+Mem:             913         448          86           3         378         296
+Swap:              0           0           0
+Dec 06 04:44:02 ip-172-31-46-30 dockerd[2360]: time="2026-12-06T04:44:02.609925064Z" level=info msg="stopping restart-manager" container=d3330da6a1ca84a1489e30e5263b1f91dd541aa7f75ffb06a39942ae1d2a3784
+Dec 06 04:44:02 ip-172-31-46-30 dockerd[2360]: time="2026-12-06T04:44:02.810602634Z" level=info msg="received task-delete event from containerd" container=d3330da6a1ca84a1489e30e5263b1f91dd541aa7f75ffb06a39942ae1d2a3784 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+Dec 06 04:44:03 ip-172-31-46-30 dockerd[2360]: time="2026-12-06T04:44:03.360824127Z" level=info msg="sbJoin: gwep4 ''->'1754aaf599da', gwep6 ''->''" eid=1754aaf599da ep=revamp-grafana net=revamp_app_net nid=10bc9c351481 spanID=020570aeaeda744b traceID=1c13b8275169aa34de41a58af0efeac5
+Dec 06 04:58:10 ip-172-31-46-30 dockerd[2360]: time="2026-12-06T04:58:10.097060091Z" level=info msg="stopping restart-manager" container=aaf78e83e8390e53f4372e626c0416b778e6b1320e401c4484f77c682d3601e0
+Dec 06 04:58:10 ip-172-31-46-30 dockerd[2360]: time="2026-12-06T04:58:10.157549783Z" level=info msg="received task-delete event from containerd" container=aaf78e83e8390e53f4372e626c0416b778e6b1320e401c4484f77c682d3601e0 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
 
-HTTP /api/users after recovery: 200
+=== 4. RECOVERY: START user-service ===
+ Container app-user-service-1 Starting 
+ Container app-user-service-1 Started 
+NAME                    IMAGE                                                                     COMMAND                  SERVICE           CREATED          STATUS                    PORTS
+app-nginx-1             nginx:1.30-alpine                                                         "/docker-entrypoint.…"   nginx             19 minutes ago   Up 19 minutes (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+app-order-service-1     757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/order-service:1.0.0     "docker-entrypoint.s…"   order-service     19 minutes ago   Up 19 minutes (healthy)   3003/tcp
+app-product-service-1   757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/product-service:1.0.0   "docker-entrypoint.s…"   product-service   19 minutes ago   Up 19 minutes (healthy)   3002/tcp
+app-user-service-1      757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/user-service:1.0.0      "docker-entrypoint.s…"   user-service      19 minutes ago   Up 16 seconds (healthy)   3001/tcp
+[{"id":1,"name":"Asha","email":"asha@example.com"},{"id":2,"name":"Ravi","email":"ravi@example.com"}] [HTTP 200]
 http://nginx:80/api/orders = 1
-http://nginx:80/api/users = 1
 http://nginx:80/api/products = 1
+http://nginx:80/api/users = 1
 http://nginx:80/health = 1
-
