@@ -1,48 +1,41 @@
-﻿=== LIVE EC2 VERIFICATION (56.10.135.66) ===
-NAMES                      IMAGE                                                                     STATUS                        PORTS
-revamp-grafana             grafana/grafana:11.3.0                                                    Up About a minute             0.0.0.0:3000->3000/tcp
-revamp-prometheus          prom/prometheus:v2.55.1                                                   Up About a minute             0.0.0.0:9090->9090/tcp
-revamp-nginx-exporter      nginx/nginx-prometheus-exporter:1.3.0                                     Up About a minute             
-revamp-node-exporter       prom/node-exporter:v1.8.2                                                 Up About a minute             0.0.0.0:9100->9100/tcp
-revamp-blackbox-exporter   prom/blackbox-exporter:v0.25.0                                            Up About a minute             9115/tcp
-app-nginx-1                nginx:1.30-alpine                                                         Up About a minute (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
-app-order-service-1        757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/order-service:1.0.0     Up 2 minutes (healthy)        3003/tcp
-app-user-service-1         757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/user-service:1.0.0      Up 2 minutes (healthy)        3001/tcp
-app-product-service-1      757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/product-service:1.0.0   Up 2 minutes (healthy)        3002/tcp
+﻿NAMES                      IMAGE                                                                         STATUS                    PORTS
+app-order-service-1        757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/order-service:7-a128414     Up 6 minutes (healthy)    3003/tcp
+app-product-service-1      757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/product-service:7-a128414   Up 6 minutes (healthy)    3002/tcp
+app-user-service-1         757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/user-service:7-a128414      Up 6 minutes (healthy)    3001/tcp
+revamp-grafana             grafana/grafana:11.3.0                                                        Up 42 minutes             0.0.0.0:3000->3000/tcp
+revamp-prometheus          prom/prometheus:v2.55.1                                                       Up 46 minutes             0.0.0.0:9090->9090/tcp
+revamp-nginx-exporter      nginx/nginx-prometheus-exporter:1.3.0                                         Up 46 minutes             
+revamp-node-exporter       prom/node-exporter:v1.8.2                                                     Up 46 minutes             0.0.0.0:9100->9100/tcp
+revamp-blackbox-exporter   prom/blackbox-exporter:v0.25.0                                                Up 46 minutes             9115/tcp
+app-nginx-1                nginx:1.30-alpine                                                             Up 46 minutes (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
 
-=== HTTP ENDPOINTS VIA PUBLIC EC2 NGINX (:8080) ===
-GET http://56.10.135.66:8080/health -> HTTP 200
+=== RELEASES LOG ===
+7-a128414 deployed at 2026-12-06T05:19:21Z
+
+=== HTTP ENDPOINTS VIA EC2 NGINX (:8080) ===
+GET /health
 {"status":"ok","proxy":"nginx"}
-GET http://56.10.135.66:8080/api/users -> HTTP 200
-[{"id":1,"name":"Asha","email":"asha@example.com"},{"id":2,"name":"Ravi","email":"ravi@example.com"}]
-GET http://56.10.135.66:8080/api/products -> HTTP 200
-[{"id":1,"name":"Keyboard","price":1500},{"id":2,"name":"Mouse","price":700}]
-GET http://56.10.135.66:8080/api/orders -> HTTP 200
-[{"id":1,"userId":1,"productId":2,"quantity":1},{"id":2,"userId":2,"productId":1,"quantity":3}]
-GET http://56.10.135.66:8080/unknown -> 404 (expected 404)
+ [HTTP 200]
+GET /api/users
+[{"id":1,"name":"Asha","email":"asha@example.com"},{"id":2,"name":"Ravi","email":"ravi@example.com"}] [HTTP 200]
+GET /api/products
+[{"id":1,"name":"Keyboard","price":1500},{"id":2,"name":"Mouse","price":700}] [HTTP 200]
+GET /api/orders
+[{"id":1,"userId":1,"productId":2,"quantity":1},{"id":2,"userId":2,"productId":1,"quantity":3}] [HTTP 200]
+GET /unknown -> HTTP 404
+
 === PROMETHEUS TARGETS ON EC2 (:9090) ===
-
-job                instance                     health
----                --------                     ------
-microservices-http http://nginx:80/health       up    
-microservices-http http://nginx:80/api/users    up    
-microservices-http http://nginx:80/api/products up    
-microservices-http http://nginx:80/api/orders   up    
-nginx-exporter     nginx-exporter:9113          up    
-node-exporter      node-exporter:9100           up    
-prometheus         prometheus:9090              up    
-
-
-
-=== PROMETHEUS PROBE_SUCCESS ON EC2 (:9090) ===
-http://nginx:80/api/orders = 1
-http://nginx:80/api/products = 1
-http://nginx:80/api/users = 1
-http://nginx:80/health = 1
+microservices-http   http://nginx:80/api/orders     up=1
+nginx-exporter       nginx-exporter:9113            up=1
+microservices-http   http://nginx:80/api/products   up=1
+prometheus           prometheus:9090                up=1
+microservices-http   http://nginx:80/api/users      up=1
+microservices-http   http://nginx:80/health         up=1
+node-exporter        node-exporter:9100             up=1
 
 === GRAFANA HEALTH ON EC2 (:3000) ===
 {
-    "database":  "ok",
-    "version":  "11.3.0",
-    "commit":  "d9455ff7db73b694db7d412e49a68bec767f2b5a"
+  "database": "ok",
+  "version": "11.3.0",
+  "commit": "d9455ff7db73b694db7d412e49a68bec767f2b5a"
 }
