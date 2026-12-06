@@ -10,7 +10,7 @@ def jobName = "revamp-microservices-cicd"
 
 if (instance.getItem(jobName) == null) {
     def scm = new GitSCM(
-        [new UserRemoteConfig("file:///workspace/revamp-intern-devops-task", null, null, null)],
+        [new UserRemoteConfig("https://github.com/codebyshankarthedev/revamp-intern-devops-task.git", null, null, null)],
         [new BranchSpec("*/main")],
         false,
         Collections.emptyList(),

@@ -30,6 +30,11 @@ Commit / pull request -> GitHub --webhook--> Jenkins pipeline --push--> Amazon E
 Jenkinsfile               CI/CD pipeline
 docker-compose.yml        Runs the three services and Nginx
 nginx/default.conf        Routes /api/<resource> to each service
+terraform/                AWS EC2, ECR, IAM, and security group definitions
+monitoring/               Prometheus, exporters, and Grafana provisioning
+jenkins/                  Local Jenkins controller build and job setup
+tests/                    Smoke tests against Nginx and microservice routes
+docs/                     Deployment, rollback, RCA, and verification evidence
 services/
   <service-name>/
     Dockerfile
@@ -113,7 +118,7 @@ Push, Deploy and Verify run only for the deploy branch (`main` by default). Othe
 
 | Variable             | Default       | Description                                       |
 | -------------------- | ------------- | ------------------------------------------------- |
-| `AWS_REGION`         | `ap-south-1`  | Region of the ECR repositories                    |
+| `AWS_REGION`         | `ap-southeast-1` | Region of the ECR repositories                 |
 | `AWS_ACCOUNT_ID`     | empty         | AWS account that owns the ECR repositories        |
 | `EC2_HOST`           | empty         | Public IP or DNS name of the EC2 host             |
 | `EC2_USER`           | `ubuntu`      | SSH user on the host                              |
@@ -156,20 +161,19 @@ docker compose up -d --no-build --wait
 
 Earlier tags are listed in `releases.log` and in the ECR repositories.
 
----
+## Terraform infrastructure
 
-## Infrastructure Automation (Terraform)
+The [terraform](terraform) directory provisions the AWS footprint:
 
-The [`terraform/`](terraform) directory provisions the AWS footprint:
-- **3 Amazon ECR Repositories** (`user-service`, `product-service`, `order-service`) with `scan_on_push = true` and lifecycle rules
-- **1 Ubuntu 22.04 LTS EC2 Instance** (`user_data` installs Docker Engine, Docker Compose v2, AWS CLI v2, and initializes `/home/ubuntu/app`)
-- **IAM Role & Instance Profile** (`AmazonEC2ContainerRegistryReadOnly`) so EC2 pulls images from ECR without stored AWS keys
-- **Security Group** allowing app port `8080`, restricting SSH (`22`) to `allowed_ssh_cidr`, and restricting Grafana (`3000`) & Prometheus (`9090`) to `allowed_admin_cidr`
-- **Optional Monthly Budget Alert** (`create_budget_alert = true`)
+- 3 Amazon ECR repositories (`user-service`, `product-service`, `order-service`) with image scanning on push and lifecycle rules
+- 1 Ubuntu 22.04 LTS EC2 instance (`user_data` installs Docker Engine, Docker Compose v2, AWS CLI v2, and creates `/home/ubuntu/app`)
+- IAM role and instance profile (`AmazonEC2ContainerRegistryReadOnly`) so EC2 pulls images from ECR without stored AWS keys
+- Security group allowing app port `8080`, restricting SSH (`22`) to `allowed_ssh_cidr`, and restricting Grafana (`3000`) and Prometheus (`9090`) to `allowed_admin_cidr`
+- Optional monthly budget alert (`create_budget_alert = true`)
 
 ```bash
 cd terraform
-cp terraform.tfvars.example terraform.tfvars   # Set allowed_ssh_cidr & allowed_admin_cidr to <YOUR_IP>/32
+cp terraform.tfvars.example terraform.tfvars   # set allowed_ssh_cidr and allowed_admin_cidr to <YOUR_IP>/32
 terraform init
 terraform fmt -check -recursive
 terraform validate
@@ -177,27 +181,24 @@ terraform plan -out=tfplan
 terraform apply tfplan
 ```
 
-Validation output is recorded in [`docs/evidence/terraform-validate.txt`](docs/evidence/terraform-validate.txt).
+Terraform validation, plan, and apply outputs are recorded in [docs/evidence/terraform-validate.txt](docs/evidence/terraform-validate.txt), [docs/evidence/terraform-plan.txt](docs/evidence/terraform-plan.txt), and [docs/evidence/terraform-apply.txt](docs/evidence/terraform-apply.txt).
 
----
+## Monitoring and troubleshooting
 
-## Monitoring, Logging & Troubleshooting
-
-Start the monitoring stack (Prometheus, Node Exporter, Blackbox Exporter, Nginx Exporter, Grafana) bound locally:
+Start the monitoring stack (Prometheus, Node Exporter, Blackbox Exporter, Nginx Exporter, Grafana) bound to localhost:
 
 ```bash
 docker compose -f monitoring/docker-compose.monitoring.yml --env-file .env up -d
 ```
 
-- **Grafana Dashboard (`Revamp Microservices & Host Monitoring`):** Auto-provisioned with Prometheus datasource displaying service availability (`probe_success`), HTTP probe latency, CPU %, memory %, and root disk usage %.
-- **Screenshots:** [`docs/screenshots/ec2-prometheus-targets.png`](docs/screenshots/ec2-prometheus-targets.png), [`docs/screenshots/ec2-grafana-dashboard.png`](docs/screenshots/ec2-grafana-dashboard.png), [`docs/screenshots/prometheus-targets.png`](docs/screenshots/prometheus-targets.png), and [`docs/screenshots/grafana-dashboard.png`](docs/screenshots/grafana-dashboard.png).
-- **Live AWS Evidence:** [`docs/evidence/ec2-deployment-evidence.txt`](docs/evidence/ec2-deployment-evidence.txt) and [`docs/evidence/s3-bucket-evidence.txt`](docs/evidence/s3-bucket-evidence.txt).
-- **Simulated Outage & RCA:** See [`docs/TROUBLESHOOTING_AND_RCA.md`](docs/TROUBLESHOOTING_AND_RCA.md) and [`docs/evidence/simulated-failure-output.txt`](docs/evidence/simulated-failure-output.txt).
-- **Deployment, Rollback & Deliverables:** See [`docs/DEPLOYMENT_AND_ROLLBACK.md`](docs/DEPLOYMENT_AND_ROLLBACK.md) and [`docs/DELIVERABLES_CHECKLIST.md`](docs/DELIVERABLES_CHECKLIST.md).
+The Grafana dashboard (`Revamp Microservices & Host Monitoring`) is auto-provisioned with the Prometheus datasource and tracks service availability (`probe_success`), HTTP probe latency, CPU usage, memory usage, and root disk utilization.
 
----
+- Screenshots: [docs/screenshots/ec2-prometheus-targets.png](docs/screenshots/ec2-prometheus-targets.png), [docs/screenshots/ec2-grafana-dashboard.png](docs/screenshots/ec2-grafana-dashboard.png), [docs/screenshots/prometheus-targets.png](docs/screenshots/prometheus-targets.png), and [docs/screenshots/grafana-dashboard.png](docs/screenshots/grafana-dashboard.png)
+- AWS verification outputs: [docs/evidence/ec2-deployment-evidence.txt](docs/evidence/ec2-deployment-evidence.txt) and [docs/evidence/s3-bucket-evidence.txt](docs/evidence/s3-bucket-evidence.txt)
+- Failure simulation and RCA: [docs/TROUBLESHOOTING_AND_RCA.md](docs/TROUBLESHOOTING_AND_RCA.md) and [docs/evidence/simulated-failure-output.txt](docs/evidence/simulated-failure-output.txt)
+- Deployment, rollback, and verification matrix: [docs/DEPLOYMENT_AND_ROLLBACK.md](docs/DEPLOYMENT_AND_ROLLBACK.md) and [docs/DELIVERABLES_CHECKLIST.md](docs/DELIVERABLES_CHECKLIST.md)
 
-## Safe Resource Cleanup
+## Safe resource cleanup
 
 Remove all AWS resources after verification to prevent ongoing charges:
 
