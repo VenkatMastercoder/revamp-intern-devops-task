@@ -1,0 +1,19 @@
+# Local workstation Jenkins controller (bound strictly to 127.0.0.1 per security guidelines)
+services:
+  jenkins:
+    build:
+      context: .
+    container_name: revamp-jenkins
+    ports:
+      - "127.0.0.1:${JENKINS_PORT:-8081}:8080"
+      - "127.0.0.1:${JENKINS_AGENT_PORT:-50001}:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ..:/workspace/revamp-intern-devops-task
+    environment:
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=true -Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true"
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:

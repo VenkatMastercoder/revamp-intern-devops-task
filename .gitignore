@@ -10,10 +10,17 @@ npm-debug.log*
 
 # Terraform
 .terraform/
+.terraform.lock.hcl
 *.tfstate
 *.tfstate.*
 *.tfvars
 !*.tfvars.example
 *.tfplan
+tfplan
+
+# Jenkins & local monitoring data
+jenkins/jenkins_home/
+monitoring/prometheus_data/
+monitoring/grafana_data/
 
 .DS_Store

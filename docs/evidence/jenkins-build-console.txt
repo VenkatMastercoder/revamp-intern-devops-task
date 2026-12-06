@@ -1,0 +1,755 @@
+﻿Started
+Checking out git https://github.com/codebyshankarthedev/revamp-intern-devops-task.git into /var/jenkins_home/workspace/revamp-microservices-cicd@script/0520f7553e1787a00a689d2610cb49f4daa98178b6f1e087df1ade3fe96593b7 to read Jenkinsfile
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/revamp-microservices-cicd@script/0520f7553e1787a00a689d2610cb49f4daa98178b6f1e087df1ade3fe96593b7/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/codebyshankarthedev/revamp-intern-devops-task.git # timeout=10
+Fetching upstream changes from https://github.com/codebyshankarthedev/revamp-intern-devops-task.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/codebyshankarthedev/revamp-intern-devops-task.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision a128414055a142cb92b0d90f0d0e59fcf9113e10 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f a128414055a142cb92b0d90f0d0e59fcf9113e10 # timeout=10
+Commit message: "Merge pull request #1 from codebyshankarthedev/develop"
+ > git rev-list --no-walk a128414055a142cb92b0d90f0d0e59fcf9113e10 # timeout=10
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/revamp-microservices-cicd
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/revamp-microservices-cicd/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/codebyshankarthedev/revamp-intern-devops-task.git # timeout=10
+Fetching upstream changes from https://github.com/codebyshankarthedev/revamp-intern-devops-task.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/codebyshankarthedev/revamp-intern-devops-task.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision a128414055a142cb92b0d90f0d0e59fcf9113e10 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f a128414055a142cb92b0d90f0d0e59fcf9113e10 # timeout=10
+Commit message: "Merge pull request #1 from codebyshankarthedev/develop"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-06T05:17:28.015Z] Timeout set to expire in 30 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+[2026-12-06T05:17:28.215Z] The recommended git tool is: NONE
+[2026-12-06T05:17:28.216Z] No credentials specified
+[2026-12-06T05:17:28.217Z]  > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/revamp-microservices-cicd/.git # timeout=10
+[2026-12-06T05:17:28.222Z] Fetching changes from the remote Git repository
+[2026-12-06T05:17:28.225Z]  > git config remote.origin.url https://github.com/codebyshankarthedev/revamp-intern-devops-task.git # timeout=10
+[2026-12-06T05:17:28.232Z] Fetching upstream changes from https://github.com/codebyshankarthedev/revamp-intern-devops-task.git
+[2026-12-06T05:17:28.232Z]  > git --version # timeout=10
+[2026-12-06T05:17:28.238Z]  > git --version # 'git version 2.47.3'
+[2026-12-06T05:17:28.238Z]  > git fetch --tags --force --progress -- https://github.com/codebyshankarthedev/revamp-intern-devops-task.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-06T05:17:29.204Z]  > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+[2026-12-06T05:17:29.214Z] Checking out Revision a128414055a142cb92b0d90f0d0e59fcf9113e10 (refs/remotes/origin/main)
+[2026-12-06T05:17:29.214Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-06T05:17:29.223Z]  > git checkout -f a128414055a142cb92b0d90f0d0e59fcf9113e10 # timeout=10
+[2026-12-06T05:17:29.235Z] Commit message: "Merge pull request #1 from codebyshankarthedev/develop"
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-06T05:17:29.624Z] + git rev-parse --short=7 HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] echo
+[2026-12-06T05:17:29.858Z] Image tag: 7-a128414  Deploy branch: true
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Validate)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] sh
+[2026-12-06T05:17:30.338Z] + set -eu
+[2026-12-06T05:17:30.339Z] + docker compose config --quiet
+[2026-12-06T05:17:30.339Z] + test -f services/user-service/Dockerfile
+[2026-12-06T05:17:30.339Z] + test -f services/user-service/package-lock.json
+[2026-12-06T05:17:30.339Z] + tar -cf - -C services/user-service src/index.js
+[2026-12-06T05:17:30.339Z] + docker run --rm -i -w /app node:24-alpine sh -c tar -xf - && node --check src/index.js
+[2026-12-06T05:17:31.254Z] + test -f services/product-service/Dockerfile
+[2026-12-06T05:17:31.255Z] + test -f services/product-service/package-lock.json
+[2026-12-06T05:17:31.255Z] + tar -cf - -C services/product-service src/index.js
+[2026-12-06T05:17:31.255Z] + docker run --rm -i -w /app node:24-alpine sh -c tar -xf - && node --check src/index.js
+[2026-12-06T05:17:32.173Z] + test -f services/order-service/Dockerfile
+[2026-12-06T05:17:32.173Z] + test -f services/order-service/package-lock.json
+[2026-12-06T05:17:32.173Z] + tar -cf - -C services/order-service src/index.js
+[2026-12-06T05:17:32.174Z] + docker run --rm -i -w /app node:24-alpine sh -c tar -xf - && node --check src/index.js
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build)
+[Pipeline] sh
+[2026-12-06T05:17:33.562Z] + set -eu
+[2026-12-06T05:17:33.562Z] + docker build --pull -t user-service:7-a128414 services/user-service
+[2026-12-06T05:17:33.562Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-06T05:17:33.562Z]             Install the buildx component to build images with BuildKit:
+[2026-12-06T05:17:33.562Z]             https://docs.docker.com/go/buildx/
+[2026-12-06T05:17:33.563Z] 
+[2026-12-06T05:17:33.563Z] Sending build context to Docker daemon  36.35kB
+[2026-12-06T05:17:33.563Z] 
+[2026-12-06T05:17:33.563Z] Step 1/9 : FROM node:24-alpine
+[2026-12-06T05:17:40.050Z] 24-alpine: Pulling from library/node
+[2026-12-06T05:17:40.051Z] Digest: sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+[2026-12-06T05:17:40.051Z] Status: Image is up to date for node:24-alpine
+[2026-12-06T05:17:40.051Z]  ---> c20202e30389
+[2026-12-06T05:17:40.051Z] Step 2/9 : WORKDIR /app
+[2026-12-06T05:17:40.051Z]  ---> Running in 6057278e9d7c
+[2026-12-06T05:17:40.606Z]  ---> Removed intermediate container 6057278e9d7c
+[2026-12-06T05:17:40.606Z]  ---> e91f6203afe5
+[2026-12-06T05:17:40.607Z] Step 3/9 : ENV NODE_ENV=production
+[2026-12-06T05:17:40.858Z]  ---> Running in 7e7c4f5d0215
+[2026-12-06T05:17:41.410Z]  ---> Removed intermediate container 7e7c4f5d0215
+[2026-12-06T05:17:41.410Z]  ---> 36233e61ee7c
+[2026-12-06T05:17:41.411Z] Step 4/9 : COPY package.json package-lock.json ./
+[2026-12-06T05:17:42.324Z]  ---> 1c42c5ccb22b
+[2026-12-06T05:17:42.324Z] Step 5/9 : RUN npm ci --omit=dev --no-audit --no-fund
+[2026-12-06T05:17:42.324Z]  ---> Running in 6f5f0271862a
+[2026-12-06T05:17:46.452Z] 
+[2026-12-06T05:17:46.452Z] added 65 packages in 4s
+[2026-12-06T05:17:46.452Z] npm notice
+[2026-12-06T05:17:46.452Z] npm notice New major version of npm available! 11.21.3 -> 12.2.3
+[2026-12-06T05:17:46.452Z] npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+[2026-12-06T05:17:46.452Z] npm notice To update run: npm install -g npm@12.2.3
+[2026-12-06T05:17:46.452Z] npm notice
+[2026-12-06T05:17:47.364Z]  ---> Removed intermediate container 6f5f0271862a
+[2026-12-06T05:17:47.365Z]  ---> c39da074ad9d
+[2026-12-06T05:17:47.365Z] Step 6/9 : COPY src ./src
+[2026-12-06T05:17:48.278Z]  ---> 41fbde1a217e
+[2026-12-06T05:17:48.278Z] Step 7/9 : USER node
+[2026-12-06T05:17:48.531Z]  ---> Running in a759ad3a79d6
+[2026-12-06T05:17:49.445Z]  ---> Removed intermediate container a759ad3a79d6
+[2026-12-06T05:17:49.445Z]  ---> 86cbe4c77b65
+[2026-12-06T05:17:49.445Z] Step 8/9 : EXPOSE 3001
+[2026-12-06T05:17:49.445Z]  ---> Running in 651c4ee0a05c
+[2026-12-06T05:17:50.359Z]  ---> Removed intermediate container 651c4ee0a05c
+[2026-12-06T05:17:50.359Z]  ---> 6f301a4f1055
+[2026-12-06T05:17:50.359Z] Step 9/9 : CMD ["node", "src/index.js"]
+[2026-12-06T05:17:50.359Z]  ---> Running in 0da0db8271e3
+[2026-12-06T05:17:51.274Z]  ---> Removed intermediate container 0da0db8271e3
+[2026-12-06T05:17:51.274Z]  ---> 804d642f033c
+[2026-12-06T05:17:51.274Z] Successfully built 804d642f033c
+[2026-12-06T05:17:51.274Z] Successfully tagged user-service:7-a128414
+[2026-12-06T05:17:51.274Z] + docker build --pull -t product-service:7-a128414 services/product-service
+[2026-12-06T05:17:51.274Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-06T05:17:51.275Z]             Install the buildx component to build images with BuildKit:
+[2026-12-06T05:17:51.275Z]             https://docs.docker.com/go/buildx/
+[2026-12-06T05:17:51.275Z] 
+[2026-12-06T05:17:51.275Z] Sending build context to Docker daemon  36.35kB
+[2026-12-06T05:17:51.275Z] 
+[2026-12-06T05:17:51.275Z] Step 1/9 : FROM node:24-alpine
+[2026-12-06T05:17:53.140Z] 24-alpine: Pulling from library/node
+[2026-12-06T05:17:53.391Z] Digest: sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+[2026-12-06T05:17:53.391Z] Status: Image is up to date for node:24-alpine
+[2026-12-06T05:17:53.391Z]  ---> c20202e30389
+[2026-12-06T05:17:53.391Z] Step 2/9 : WORKDIR /app
+[2026-12-06T05:17:53.642Z]  ---> Using cache
+[2026-12-06T05:17:53.642Z]  ---> e91f6203afe5
+[2026-12-06T05:17:53.642Z] Step 3/9 : ENV NODE_ENV=production
+[2026-12-06T05:17:53.642Z]  ---> Using cache
+[2026-12-06T05:17:53.642Z]  ---> 36233e61ee7c
+[2026-12-06T05:17:53.642Z] Step 4/9 : COPY package.json package-lock.json ./
+[2026-12-06T05:17:54.194Z]  ---> e06dfe5993a1
+[2026-12-06T05:17:54.194Z] Step 5/9 : RUN npm ci --omit=dev --no-audit --no-fund
+[2026-12-06T05:17:54.194Z]  ---> Running in 6f191a92ad1c
+[2026-12-06T05:17:56.681Z] 
+[2026-12-06T05:17:56.681Z] added 65 packages in 2s
+[2026-12-06T05:17:56.681Z] npm notice
+[2026-12-06T05:17:56.681Z] npm notice New major version of npm available! 11.21.3 -> 12.2.3
+[2026-12-06T05:17:56.681Z] npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+[2026-12-06T05:17:56.681Z] npm notice To update run: npm install -g npm@12.2.3
+[2026-12-06T05:17:56.681Z] npm notice
+[2026-12-06T05:17:58.019Z]  ---> Removed intermediate container 6f191a92ad1c
+[2026-12-06T05:17:58.019Z]  ---> 7f7d48cd24ef
+[2026-12-06T05:17:58.019Z] Step 6/9 : COPY src ./src
+[2026-12-06T05:17:58.933Z]  ---> 1069e38f01b0
+[2026-12-06T05:17:58.933Z] Step 7/9 : USER node
+[2026-12-06T05:17:58.933Z]  ---> Running in b339dfb96692
+[2026-12-06T05:17:59.847Z]  ---> Removed intermediate container b339dfb96692
+[2026-12-06T05:17:59.847Z]  ---> c2002ad00c75
+[2026-12-06T05:17:59.847Z] Step 8/9 : EXPOSE 3002
+[2026-12-06T05:17:59.847Z]  ---> Running in b9d52c0fdcde
+[2026-12-06T05:18:00.761Z]  ---> Removed intermediate container b9d52c0fdcde
+[2026-12-06T05:18:00.761Z]  ---> 183c3e6f9062
+[2026-12-06T05:18:00.761Z] Step 9/9 : CMD ["node", "src/index.js"]
+[2026-12-06T05:18:00.761Z]  ---> Running in bf4886de959d
+[2026-12-06T05:18:01.675Z]  ---> Removed intermediate container bf4886de959d
+[2026-12-06T05:18:01.675Z]  ---> a3b46661eab9
+[2026-12-06T05:18:01.675Z] Successfully built a3b46661eab9
+[2026-12-06T05:18:01.676Z] Successfully tagged product-service:7-a128414
+[2026-12-06T05:18:01.676Z] + docker build --pull -t order-service:7-a128414 services/order-service
+[2026-12-06T05:18:01.676Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-06T05:18:01.676Z]             Install the buildx component to build images with BuildKit:
+[2026-12-06T05:18:01.676Z]             https://docs.docker.com/go/buildx/
+[2026-12-06T05:18:01.676Z] 
+[2026-12-06T05:18:01.676Z] Sending build context to Docker daemon  36.35kB
+[2026-12-06T05:18:01.676Z] 
+[2026-12-06T05:18:01.676Z] Step 1/9 : FROM node:24-alpine
+[2026-12-06T05:18:03.540Z] 24-alpine: Pulling from library/node
+[2026-12-06T05:18:03.791Z] Digest: sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+[2026-12-06T05:18:03.791Z] Status: Image is up to date for node:24-alpine
+[2026-12-06T05:18:03.791Z]  ---> c20202e30389
+[2026-12-06T05:18:03.791Z] Step 2/9 : WORKDIR /app
+[2026-12-06T05:18:03.791Z]  ---> Using cache
+[2026-12-06T05:18:03.791Z]  ---> e91f6203afe5
+[2026-12-06T05:18:03.791Z] Step 3/9 : ENV NODE_ENV=production
+[2026-12-06T05:18:04.043Z]  ---> Using cache
+[2026-12-06T05:18:04.043Z]  ---> 36233e61ee7c
+[2026-12-06T05:18:04.043Z] Step 4/9 : COPY package.json package-lock.json ./
+[2026-12-06T05:18:04.595Z]  ---> 7c049051516f
+[2026-12-06T05:18:04.595Z] Step 5/9 : RUN npm ci --omit=dev --no-audit --no-fund
+[2026-12-06T05:18:04.595Z]  ---> Running in 55b31ca7c633
+[2026-12-06T05:18:07.081Z] 
+[2026-12-06T05:18:07.081Z] added 65 packages in 2s
+[2026-12-06T05:18:07.081Z] npm notice
+[2026-12-06T05:18:07.081Z] npm notice New major version of npm available! 11.21.3 -> 12.2.3
+[2026-12-06T05:18:07.081Z] npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+[2026-12-06T05:18:07.081Z] npm notice To update run: npm install -g npm@12.2.3
+[2026-12-06T05:18:07.081Z] npm notice
+[2026-12-06T05:18:08.428Z]  ---> Removed intermediate container 55b31ca7c633
+[2026-12-06T05:18:08.428Z]  ---> 6b98c70295f0
+[2026-12-06T05:18:08.429Z] Step 6/9 : COPY src ./src
+[2026-12-06T05:18:09.343Z]  ---> ba5a06d9b555
+[2026-12-06T05:18:09.343Z] Step 7/9 : USER node
+[2026-12-06T05:18:09.343Z]  ---> Running in 2150b73a8a29
+[2026-12-06T05:18:10.258Z]  ---> Removed intermediate container 2150b73a8a29
+[2026-12-06T05:18:10.259Z]  ---> 3337bbae8980
+[2026-12-06T05:18:10.259Z] Step 8/9 : EXPOSE 3003
+[2026-12-06T05:18:10.259Z]  ---> Running in b6e207135a37
+[2026-12-06T05:18:11.173Z]  ---> Removed intermediate container b6e207135a37
+[2026-12-06T05:18:11.173Z]  ---> a15f99becbff
+[2026-12-06T05:18:11.173Z] Step 9/9 : CMD ["node", "src/index.js"]
+[2026-12-06T05:18:11.174Z]  ---> Running in 1f7c7ff899cf
+[2026-12-06T05:18:12.087Z]  ---> Removed intermediate container 1f7c7ff899cf
+[2026-12-06T05:18:12.087Z]  ---> 42ae42d0ff38
+[2026-12-06T05:18:12.087Z] Successfully built 42ae42d0ff38
+[2026-12-06T05:18:12.087Z] Successfully tagged order-service:7-a128414
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Tag)
+[Pipeline] sh
+[2026-12-06T05:18:12.598Z] + set -eu
+[2026-12-06T05:18:12.598Z] + docker tag user-service:7-a128414 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/user-service:7-a128414
+[2026-12-06T05:18:12.598Z] + docker tag user-service:7-a128414 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/user-service:latest
+[2026-12-06T05:18:12.599Z] + docker tag product-service:7-a128414 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/product-service:7-a128414
+[2026-12-06T05:18:12.850Z] + docker tag product-service:7-a128414 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/product-service:latest
+[2026-12-06T05:18:12.850Z] + docker tag order-service:7-a128414 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/order-service:7-a128414
+[2026-12-06T05:18:13.101Z] + docker tag order-service:7-a128414 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/order-service:latest
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] sh
+[2026-12-06T05:18:13.467Z] + set -eu
+[2026-12-06T05:18:13.468Z] + NET_NAME=ci-7_app
+[2026-12-06T05:18:13.468Z] + docker network create ci-7_app
+[2026-12-06T05:18:13.468Z] + docker run -d --name ci-7-user --network ci-7_app --network-alias user-service -e PORT=3001 user-service:7-a128414
+[2026-12-06T05:18:13.719Z] 13d1d706b0ea2677bf35b1406c6ad53ba7817fc7648373bf754e7b8b99e8143f
+[2026-12-06T05:18:13.971Z] + docker run -d --name ci-7-product --network ci-7_app --network-alias product-service -e PORT=3002 product-service:7-a128414
+[2026-12-06T05:18:13.972Z] b336595f3f4c0ea834e0f18355f5ce87eb47ac2e06cc362cd73bc241eb088eab
+[2026-12-06T05:18:14.525Z] + docker run -d --name ci-7-order --network ci-7_app --network-alias order-service -e PORT=3003 order-service:7-a128414
+[2026-12-06T05:18:14.525Z] 26b581cb00901f3f5c4309671424274f8ae1af7b4fb8589df8245dbd3c9492bb
+[2026-12-06T05:18:14.777Z] + docker create --name ci-7-nginx --network ci-7_app --network-alias nginx nginx:1.30-alpine
+[2026-12-06T05:18:15.029Z] 8bd36d67f50f3a97756ea576936b1330d4661be7ba69894b78b155489974fddc
+[2026-12-06T05:18:15.029Z] + docker cp nginx/default.conf ci-7-nginx:/etc/nginx/conf.d/default.conf
+[2026-12-06T05:18:15.281Z] + docker start ci-7-nginx
+[2026-12-06T05:18:15.532Z] ci-7-nginx
+[2026-12-06T05:18:15.533Z] + docker run --rm --network ci-7_app alpine:3.20 sh -c 
+[2026-12-06T05:18:15.533Z]                         for i in $(seq 1 20); do
+[2026-12-06T05:18:15.533Z]                             wget -q -O /dev/null http://nginx/health && break
+[2026-12-06T05:18:15.533Z]                             sleep 1
+[2026-12-06T05:18:15.533Z]                         done
+[2026-12-06T05:18:15.533Z]                         for path in health api/users api/products api/orders; do
+[2026-12-06T05:18:15.533Z]                             echo "GET /$path"
+[2026-12-06T05:18:15.533Z]                             wget -q -O - "http://nginx/$path"
+[2026-12-06T05:18:15.533Z]                             echo
+[2026-12-06T05:18:15.533Z]                         done
+[2026-12-06T05:18:15.533Z]                         if wget -q -O /dev/null http://nginx/unknown; then
+[2026-12-06T05:18:15.533Z]                             echo "Expected 404 for /unknown" >&2
+[2026-12-06T05:18:15.533Z]                             exit 1
+[2026-12-06T05:18:15.533Z]                         fi
+[2026-12-06T05:18:15.533Z]                     
+[2026-12-06T05:18:16.085Z] GET /health
+[2026-12-06T05:18:16.085Z] {"status":"ok","proxy":"nginx"}
+[2026-12-06T05:18:16.085Z] 
+[2026-12-06T05:18:16.085Z] GET /api/users
+[2026-12-06T05:18:16.085Z] [{"id":1,"name":"Asha","email":"asha@example.com"},{"id":2,"name":"Ravi","email":"ravi@example.com"}]
+[2026-12-06T05:18:16.085Z] GET /api/products
+[2026-12-06T05:18:16.085Z] [{"id":1,"name":"Keyboard","price":1500},{"id":2,"name":"Mouse","price":700}]
+[2026-12-06T05:18:16.085Z] GET /api/orders
+[2026-12-06T05:18:16.085Z] [{"id":1,"userId":1,"productId":2,"quantity":1},{"id":2,"userId":2,"productId":1,"quantity":3}]
+[2026-12-06T05:18:16.086Z] wget: server returned error: HTTP/1.1 404 Not Found
+Post stage
+[Pipeline] sh
+[2026-12-06T05:18:16.985Z] + docker rm -f ci-7-nginx ci-7-user ci-7-product ci-7-order
+[2026-12-06T05:18:17.541Z] + docker network rm ci-7_app
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Push to ECR)
+[Pipeline] sh
+[2026-12-06T05:18:18.502Z] + set -eu
+[2026-12-06T05:18:18.502Z] + aws ecr get-login-password --region ap-southeast-1
+[2026-12-06T05:18:18.502Z] + docker login --username AWS --password-stdin 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com
+[2026-12-06T05:18:21.734Z] 
+[2026-12-06T05:18:21.734Z] WARNING! Your credentials are stored unencrypted in '/root/.docker/config.json'.
+[2026-12-06T05:18:21.734Z] Configure a credential helper to remove this warning. See
+[2026-12-06T05:18:21.734Z] https://docs.docker.com/go/credential-store/
+[2026-12-06T05:18:21.734Z] 
+[2026-12-06T05:18:21.734Z] Login Succeeded
+[2026-12-06T05:18:21.734Z] + docker push 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/user-service:7-a128414
+[2026-12-06T05:18:21.734Z] The push refers to repository [757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/user-service]
+[2026-12-06T05:18:21.734Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:21.734Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:21.734Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:21.734Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:21.985Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:21.985Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:21.985Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:21.985Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:21.985Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:21.986Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:21.986Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:21.986Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:22.236Z] 965144078de7: Waiting
+[2026-12-06T05:18:22.236Z] 64d595d2dbc5: Waiting
+[2026-12-06T05:18:22.237Z] 62fb3b81b036: Layer already exists
+[2026-12-06T05:18:22.237Z] 7c28ba7ea0ce: Layer already exists
+[2026-12-06T05:18:22.237Z] 75e756a4d28f: Layer already exists
+[2026-12-06T05:18:22.237Z] 916b0eb93fde: Layer already exists
+[2026-12-06T05:18:22.237Z] 78489daf721f: Waiting
+[2026-12-06T05:18:22.237Z] 52324ada7e76: Waiting
+[2026-12-06T05:18:22.237Z] 78489daf721f: Waiting
+[2026-12-06T05:18:22.237Z] 52324ada7e76: Waiting
+[2026-12-06T05:18:22.237Z] 965144078de7: Waiting
+[2026-12-06T05:18:22.237Z] 64d595d2dbc5: Waiting
+[2026-12-06T05:18:22.788Z] 78489daf721f: Pushed
+[2026-12-06T05:18:22.789Z] 52324ada7e76: Pushed
+[2026-12-06T05:18:22.789Z] 64d595d2dbc5: Pushed
+[2026-12-06T05:18:27.988Z] 965144078de7: Pushed
+[2026-12-06T05:18:28.240Z] 7-a128414: digest: sha256:804d642f033cd8ba58f296d70058f3e8648b847bc972bf2e42bc40bde43b97e7 size: 2054
+[2026-12-06T05:18:28.240Z] + docker push 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/user-service:latest
+[2026-12-06T05:18:28.240Z] The push refers to repository [757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/user-service]
+[2026-12-06T05:18:28.240Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:28.240Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:28.240Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:28.240Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:28.491Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:28.492Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:28.492Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:28.492Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:28.492Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:28.492Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:28.492Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:28.492Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:28.492Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:28.492Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:28.492Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:28.492Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:28.743Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:28.743Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:28.743Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:28.743Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:28.743Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:28.743Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:28.743Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:28.743Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:28.994Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:28.994Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:28.994Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:28.994Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:28.994Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:28.994Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:28.994Z] 7c28ba7ea0ce: Layer already exists
+[2026-12-06T05:18:28.994Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:28.994Z] 78489daf721f: Waiting
+[2026-12-06T05:18:28.994Z] 62fb3b81b036: Layer already exists
+[2026-12-06T05:18:28.994Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:28.994Z] 52324ada7e76: Waiting
+[2026-12-06T05:18:28.994Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:28.994Z] 78489daf721f: Waiting
+[2026-12-06T05:18:29.245Z] 78489daf721f: Layer already exists
+[2026-12-06T05:18:29.245Z] 64d595d2dbc5: Waiting
+[2026-12-06T05:18:29.245Z] 965144078de7: Waiting
+[2026-12-06T05:18:29.245Z] 916b0eb93fde: Layer already exists
+[2026-12-06T05:18:29.245Z] 52324ada7e76: Layer already exists
+[2026-12-06T05:18:29.245Z] 75e756a4d28f: Layer already exists
+[2026-12-06T05:18:29.245Z] 64d595d2dbc5: Layer already exists
+[2026-12-06T05:18:29.245Z] 965144078de7: Layer already exists
+[2026-12-06T05:18:29.496Z] latest: digest: sha256:804d642f033cd8ba58f296d70058f3e8648b847bc972bf2e42bc40bde43b97e7 size: 2054
+[2026-12-06T05:18:29.496Z] + docker push 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/product-service:7-a128414
+[2026-12-06T05:18:29.496Z] The push refers to repository [757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/product-service]
+[2026-12-06T05:18:29.747Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:29.747Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:29.747Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:29.748Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:29.748Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:29.748Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:29.748Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:29.748Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:29.998Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:29.998Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:29.998Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:29.999Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:29.999Z] 75e756a4d28f: Layer already exists
+[2026-12-06T05:18:29.999Z] 78489daf721f: Waiting
+[2026-12-06T05:18:29.999Z] 036999894118: Waiting
+[2026-12-06T05:18:29.999Z] 88bafa20e56a: Waiting
+[2026-12-06T05:18:29.999Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:29.999Z] 916b0eb93fde: Layer already exists
+[2026-12-06T05:18:29.999Z] 7c28ba7ea0ce: Layer already exists
+[2026-12-06T05:18:29.999Z] 62fb3b81b036: Layer already exists
+[2026-12-06T05:18:29.999Z] 0700d6426f11: Waiting
+[2026-12-06T05:18:29.999Z] 78489daf721f: Waiting
+[2026-12-06T05:18:29.999Z] 036999894118: Waiting
+[2026-12-06T05:18:29.999Z] 88bafa20e56a: Waiting
+[2026-12-06T05:18:30.249Z] 78489daf721f: Waiting
+[2026-12-06T05:18:30.250Z] 036999894118: Waiting
+[2026-12-06T05:18:30.250Z] 88bafa20e56a: Waiting
+[2026-12-06T05:18:30.250Z] 0700d6426f11: Waiting
+[2026-12-06T05:18:30.250Z] 0700d6426f11: Waiting
+[2026-12-06T05:18:30.250Z] 78489daf721f: Waiting
+[2026-12-06T05:18:30.250Z] 036999894118: Waiting
+[2026-12-06T05:18:30.250Z] 88bafa20e56a: Waiting
+[2026-12-06T05:18:30.501Z] 0700d6426f11: Waiting
+[2026-12-06T05:18:30.501Z] 78489daf721f: Waiting
+[2026-12-06T05:18:30.501Z] 036999894118: Waiting
+[2026-12-06T05:18:30.501Z] 88bafa20e56a: Waiting
+[2026-12-06T05:18:30.501Z] 0700d6426f11: Waiting
+[2026-12-06T05:18:30.501Z] 036999894118: Waiting
+[2026-12-06T05:18:30.501Z] 88bafa20e56a: Waiting
+[2026-12-06T05:18:30.501Z] 88bafa20e56a: Waiting
+[2026-12-06T05:18:30.501Z] 0700d6426f11: Waiting
+[2026-12-06T05:18:30.501Z] 036999894118: Waiting
+[2026-12-06T05:18:30.752Z] 88bafa20e56a: Waiting
+[2026-12-06T05:18:30.752Z] 0700d6426f11: Waiting
+[2026-12-06T05:18:30.752Z] 0700d6426f11: Waiting
+[2026-12-06T05:18:31.303Z] 78489daf721f: Pushed
+[2026-12-06T05:18:31.304Z] 036999894118: Pushed
+[2026-12-06T05:18:31.555Z] 0700d6426f11: Pushed
+[2026-12-06T05:18:53.361Z] 88bafa20e56a: Pushed
+[2026-12-06T05:18:53.913Z] 7-a128414: digest: sha256:a3b46661eab9c066230e91d67063550205b417fae24a9206aa4d345f273dc538 size: 2054
+[2026-12-06T05:18:53.913Z] + docker push 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/product-service:latest
+[2026-12-06T05:18:53.913Z] The push refers to repository [757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/product-service]
+[2026-12-06T05:18:54.164Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:54.164Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:54.164Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:54.164Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:54.164Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:54.164Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:54.164Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:54.164Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:54.164Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:54.164Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:54.164Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:54.164Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:54.415Z] 7c28ba7ea0ce: Layer already exists
+[2026-12-06T05:18:54.415Z] 75e756a4d28f: Layer already exists
+[2026-12-06T05:18:54.415Z] 78489daf721f: Waiting
+[2026-12-06T05:18:54.415Z] 036999894118: Waiting
+[2026-12-06T05:18:54.415Z] 88bafa20e56a: Waiting
+[2026-12-06T05:18:54.415Z] 0700d6426f11: Waiting
+[2026-12-06T05:18:54.415Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:54.415Z] 916b0eb93fde: Layer already exists
+[2026-12-06T05:18:54.415Z] 78489daf721f: Layer already exists
+[2026-12-06T05:18:54.415Z] 036999894118: Layer already exists
+[2026-12-06T05:18:54.415Z] 88bafa20e56a: Layer already exists
+[2026-12-06T05:18:54.415Z] 0700d6426f11: Layer already exists
+[2026-12-06T05:18:54.415Z] 62fb3b81b036: Layer already exists
+[2026-12-06T05:18:54.666Z] latest: digest: sha256:a3b46661eab9c066230e91d67063550205b417fae24a9206aa4d345f273dc538 size: 2054
+[2026-12-06T05:18:54.666Z] + docker push 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/order-service:7-a128414
+[2026-12-06T05:18:54.917Z] The push refers to repository [757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/order-service]
+[2026-12-06T05:18:54.917Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:54.917Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:54.917Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:54.917Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:54.917Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:54.917Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:54.917Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:54.917Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:55.168Z] 916b0eb93fde: Waiting
+[2026-12-06T05:18:55.168Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:18:55.168Z] 75e756a4d28f: Waiting
+[2026-12-06T05:18:55.168Z] 62fb3b81b036: Waiting
+[2026-12-06T05:18:55.168Z] a99cd315e797: Waiting
+[2026-12-06T05:18:55.168Z] 3f65f5d84536: Waiting
+[2026-12-06T05:18:55.168Z] a8a950a7a86b: Waiting
+[2026-12-06T05:18:55.168Z] 62fb3b81b036: Layer already exists
+[2026-12-06T05:18:55.168Z] 916b0eb93fde: Layer already exists
+[2026-12-06T05:18:55.168Z] 7c28ba7ea0ce: Layer already exists
+[2026-12-06T05:18:55.168Z] 75e756a4d28f: Layer already exists
+[2026-12-06T05:18:55.168Z] 78489daf721f: Waiting
+[2026-12-06T05:18:55.419Z] 78489daf721f: Waiting
+[2026-12-06T05:18:55.419Z] a99cd315e797: Waiting
+[2026-12-06T05:18:55.419Z] 3f65f5d84536: Waiting
+[2026-12-06T05:18:55.419Z] a8a950a7a86b: Waiting
+[2026-12-06T05:18:55.419Z] 78489daf721f: Waiting
+[2026-12-06T05:18:55.419Z] a99cd315e797: Waiting
+[2026-12-06T05:18:55.419Z] 3f65f5d84536: Waiting
+[2026-12-06T05:18:55.419Z] a8a950a7a86b: Waiting
+[2026-12-06T05:18:55.419Z] a8a950a7a86b: Waiting
+[2026-12-06T05:18:55.970Z] 78489daf721f: Pushed
+[2026-12-06T05:18:55.970Z] a99cd315e797: Pushed
+[2026-12-06T05:18:55.970Z] a8a950a7a86b: Pushed
+[2026-12-06T05:19:02.457Z] 3f65f5d84536: Pushed
+[2026-12-06T05:19:02.457Z] 7-a128414: digest: sha256:42ae42d0ff38b370dc1f74e52281d83fd61d2573b775b49a9f3b741fb3f4271c size: 2054
+[2026-12-06T05:19:02.457Z] + docker push 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/order-service:latest
+[2026-12-06T05:19:02.457Z] The push refers to repository [757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/order-service]
+[2026-12-06T05:19:02.457Z] 62fb3b81b036: Waiting
+[2026-12-06T05:19:02.457Z] 916b0eb93fde: Waiting
+[2026-12-06T05:19:02.457Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:19:02.457Z] 75e756a4d28f: Waiting
+[2026-12-06T05:19:02.457Z] 75e756a4d28f: Waiting
+[2026-12-06T05:19:02.457Z] 62fb3b81b036: Waiting
+[2026-12-06T05:19:02.457Z] 916b0eb93fde: Waiting
+[2026-12-06T05:19:02.457Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:19:02.457Z] 62fb3b81b036: Waiting
+[2026-12-06T05:19:02.457Z] 916b0eb93fde: Waiting
+[2026-12-06T05:19:02.457Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:19:02.457Z] 75e756a4d28f: Waiting
+[2026-12-06T05:19:02.457Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:19:02.457Z] 75e756a4d28f: Waiting
+[2026-12-06T05:19:02.457Z] 62fb3b81b036: Waiting
+[2026-12-06T05:19:02.457Z] 916b0eb93fde: Waiting
+[2026-12-06T05:19:02.708Z] 78489daf721f: Waiting
+[2026-12-06T05:19:02.708Z] a99cd315e797: Waiting
+[2026-12-06T05:19:02.708Z] 62fb3b81b036: Waiting
+[2026-12-06T05:19:02.708Z] 916b0eb93fde: Layer already exists
+[2026-12-06T05:19:02.708Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:19:02.708Z] 75e756a4d28f: Waiting
+[2026-12-06T05:19:02.708Z] 7c28ba7ea0ce: Waiting
+[2026-12-06T05:19:02.708Z] 75e756a4d28f: Waiting
+[2026-12-06T05:19:02.708Z] 78489daf721f: Waiting
+[2026-12-06T05:19:02.708Z] a99cd315e797: Waiting
+[2026-12-06T05:19:02.708Z] 62fb3b81b036: Waiting
+[2026-12-06T05:19:02.959Z] 3f65f5d84536: Waiting
+[2026-12-06T05:19:02.959Z] 7c28ba7ea0ce: Layer already exists
+[2026-12-06T05:19:02.959Z] 75e756a4d28f: Layer already exists
+[2026-12-06T05:19:02.959Z] 78489daf721f: Waiting
+[2026-12-06T05:19:02.959Z] a99cd315e797: Waiting
+[2026-12-06T05:19:02.959Z] a8a950a7a86b: Waiting
+[2026-12-06T05:19:02.959Z] 62fb3b81b036: Waiting
+[2026-12-06T05:19:02.959Z] 78489daf721f: Layer already exists
+[2026-12-06T05:19:02.959Z] a99cd315e797: Layer already exists
+[2026-12-06T05:19:02.959Z] a8a950a7a86b: Layer already exists
+[2026-12-06T05:19:02.959Z] 62fb3b81b036: Layer already exists
+[2026-12-06T05:19:02.959Z] 3f65f5d84536: Layer already exists
+[2026-12-06T05:19:03.210Z] latest: digest: sha256:42ae42d0ff38b370dc1f74e52281d83fd61d2573b775b49a9f3b741fb3f4271c size: 2054
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy to EC2)
+[Pipeline] sshagent
+[2026-12-06T05:19:03.357Z] [ssh-agent] Using credentials ubuntu (EC2 SSH private key)
+[2026-12-06T05:19:03.358Z] $ ssh-agent
+[2026-12-06T05:19:03.369Z] SSH_AUTH_SOCK=/tmp/ssh-nUrHJGJybjdF/agent.1574
+[2026-12-06T05:19:03.369Z] SSH_AGENT_PID=1579
+[2026-12-06T05:19:03.374Z] Running ssh-add (command line suppressed)
+[2026-12-06T05:19:03.386Z] [ssh-agent] Started.
+[Pipeline] {
+[Pipeline] sh
+[2026-12-06T05:19:03.676Z] + set -eu
+[2026-12-06T05:19:03.676Z] + SSH_OPTS=-o StrictHostKeyChecking=accept-new -o ConnectTimeout=15
+[2026-12-06T05:19:03.676Z] + TARGET=ubuntu@56.10.135.66
+[2026-12-06T05:19:03.676Z] + ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 ubuntu@56.10.135.66 mkdir -p /home/ubuntu/app/nginx
+[2026-12-06T05:19:03.927Z] Warning: Permanently added '56.10.135.66' (ED25519) to the list of known hosts.
+[2026-12-06T05:19:05.793Z] + scp -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 docker-compose.yml ubuntu@56.10.135.66:/home/ubuntu/app/docker-compose.yml
+[2026-12-06T05:19:07.141Z] + scp -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 nginx/default.conf ubuntu@56.10.135.66:/home/ubuntu/app/nginx/default.conf
+[2026-12-06T05:19:09.007Z] + ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 ubuntu@56.10.135.66 REMOTE_DIR=/home/ubuntu/app AWS_REGION=ap-southeast-1 REGISTRY_HOST=757968054473.dkr.ecr.ap-southeast-1.amazonaws.com REGISTRY=757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/ IMAGE_TAG=7-a128414 APP_PORT=8080 bash -s
+[2026-12-06T05:19:12.243Z] Login Succeeded
+[2026-12-06T05:19:12.243Z] 
+[2026-12-06T05:19:12.243Z] WARNING! Your credentials are stored unencrypted in '/home/ubuntu/.docker/config.json'.
+[2026-12-06T05:19:12.243Z] Configure a credential helper to remove this warning. See
+[2026-12-06T05:19:12.243Z] https://docs.docker.com/go/credential-store/
+[2026-12-06T05:19:12.243Z] 
+[2026-12-06T05:19:12.494Z]  Image nginx:1.30-alpine Pulling 
+[2026-12-06T05:19:12.494Z]  Image 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/user-service:7-a128414 Pulling 
+[2026-12-06T05:19:12.494Z]  Image 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/order-service:7-a128414 Pulling 
+[2026-12-06T05:19:12.494Z]  Image 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/product-service:7-a128414 Pulling 
+[2026-12-06T05:19:12.745Z]  64d595d2dbc5 Pulling fs layer 0B
+[2026-12-06T05:19:12.745Z]  62fb3b81b036 Pulling fs layer 0B
+[2026-12-06T05:19:12.745Z]  916b0eb93fde Pulling fs layer 0B
+[2026-12-06T05:19:12.745Z]  7c28ba7ea0ce Pulling fs layer 0B
+[2026-12-06T05:19:12.745Z]  75e756a4d28f Pulling fs layer 0B
+[2026-12-06T05:19:12.745Z]  52324ada7e76 Pulling fs layer 0B
+[2026-12-06T05:19:12.745Z]  78489daf721f Pulling fs layer 0B
+[2026-12-06T05:19:12.745Z]  965144078de7 Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  75e756a4d28f Already exists 0B
+[2026-12-06T05:19:12.996Z]  62fb3b81b036 Already exists 0B
+[2026-12-06T05:19:12.996Z]  916b0eb93fde Already exists 0B
+[2026-12-06T05:19:12.996Z]  7c28ba7ea0ce Already exists 0B
+[2026-12-06T05:19:12.996Z]  a8a950a7a86b Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  916b0eb93fde Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  7c28ba7ea0ce Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  75e756a4d28f Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  62fb3b81b036 Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  78489daf721f Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  a99cd315e797 Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  3f65f5d84536 Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  0700d6426f11 Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  916b0eb93fde Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  7c28ba7ea0ce Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  75e756a4d28f Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  62fb3b81b036 Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  78489daf721f Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  036999894118 Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  88bafa20e56a Pulling fs layer 0B
+[2026-12-06T05:19:12.996Z]  916b0eb93fde Already exists 0B
+[2026-12-06T05:19:12.996Z]  78489daf721f Download complete 0B
+[2026-12-06T05:19:12.996Z]  7c28ba7ea0ce Already exists 0B
+[2026-12-06T05:19:12.996Z]  75e756a4d28f Already exists 0B
+[2026-12-06T05:19:12.996Z]  64d595d2dbc5 Download complete 0B
+[2026-12-06T05:19:12.996Z]  52324ada7e76 Download complete 0B
+[2026-12-06T05:19:12.996Z]  916b0eb93fde Already exists 0B
+[2026-12-06T05:19:12.996Z]  62fb3b81b036 Already exists 0B
+[2026-12-06T05:19:12.996Z]  78489daf721f Download complete 0B
+[2026-12-06T05:19:12.996Z]  7c28ba7ea0ce Already exists 0B
+[2026-12-06T05:19:12.996Z]  75e756a4d28f Already exists 0B
+[2026-12-06T05:19:12.996Z]  62fb3b81b036 Already exists 0B
+[2026-12-06T05:19:12.996Z]  78489daf721f Download complete 0B
+[2026-12-06T05:19:12.996Z]  036999894118 Downloading 7.727kB
+[2026-12-06T05:19:12.996Z]  a8a950a7a86b Downloading 387B
+[2026-12-06T05:19:12.996Z]  965144078de7 Downloading 1.992MB
+[2026-12-06T05:19:13.247Z]  3f65f5d84536 Downloading 1.992MB
+[2026-12-06T05:19:13.247Z]  a8a950a7a86b Download complete 0B
+[2026-12-06T05:19:13.247Z]  a99cd315e797 Download complete 0B
+[2026-12-06T05:19:13.247Z]  965144078de7 Download complete 0B
+[2026-12-06T05:19:13.247Z]  88bafa20e56a Download complete 0B
+[2026-12-06T05:19:13.247Z]  0700d6426f11 Download complete 0B
+[2026-12-06T05:19:13.247Z]  036999894118 Download complete 0B
+[2026-12-06T05:19:13.247Z]  78489daf721f Pull complete 0B
+[2026-12-06T05:19:13.247Z]  3f65f5d84536 Download complete 0B
+[2026-12-06T05:19:13.247Z]  52324ada7e76 Pull complete 0B
+[2026-12-06T05:19:13.247Z]  965144078de7 Extracting 1B
+[2026-12-06T05:19:13.247Z]  88bafa20e56a Extracting 1B
+[2026-12-06T05:19:13.247Z]  a99cd315e797 Pull complete 0B
+[2026-12-06T05:19:13.247Z]  036999894118 Pull complete 0B
+[2026-12-06T05:19:13.498Z]  3f65f5d84536 Extracting 1B
+[2026-12-06T05:19:13.749Z]  965144078de7 Extracting 1B
+[2026-12-06T05:19:13.749Z]  88bafa20e56a Extracting 1B
+[2026-12-06T05:19:13.749Z]  3f65f5d84536 Extracting 1B
+[2026-12-06T05:19:13.749Z]  965144078de7 Extracting 1B
+[2026-12-06T05:19:13.749Z]  88bafa20e56a Extracting 1B
+[2026-12-06T05:19:13.749Z]  3f65f5d84536 Extracting 1B
+[2026-12-06T05:19:14.000Z]  965144078de7 Extracting 1B
+[2026-12-06T05:19:14.001Z]  88bafa20e56a Extracting 1B
+[2026-12-06T05:19:14.001Z]  3f65f5d84536 Pull complete 0B
+[2026-12-06T05:19:14.001Z]  965144078de7 Pull complete 0B
+[2026-12-06T05:19:14.001Z]  88bafa20e56a Extracting 1B
+[2026-12-06T05:19:14.001Z]  a8a950a7a86b Extracting 1B
+[2026-12-06T05:19:14.001Z]  a8a950a7a86b Pull complete 0B
+[2026-12-06T05:19:14.001Z]  64d595d2dbc5 Pull complete 0B
+[2026-12-06T05:19:14.001Z]  88bafa20e56a Pull complete 0B
+[2026-12-06T05:19:14.001Z]  0700d6426f11 Pull complete 0B
+[2026-12-06T05:19:14.253Z]  Image 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/user-service:7-a128414 Pulled 
+[2026-12-06T05:19:14.253Z]  Image 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/order-service:7-a128414 Pulled 
+[2026-12-06T05:19:14.253Z]  Image 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/product-service:7-a128414 Pulled 
+[2026-12-06T05:19:14.504Z]  Image nginx:1.30-alpine Pulled 
+[2026-12-06T05:19:14.755Z]  Container app-nginx-1 Running 
+[2026-12-06T05:19:14.755Z]  Container app-order-service-1 Recreate 
+[2026-12-06T05:19:14.755Z]  Container app-product-service-1 Recreate 
+[2026-12-06T05:19:14.755Z]  Container app-user-service-1 Recreate 
+[2026-12-06T05:19:15.309Z]  Container app-order-service-1 Recreated 
+[2026-12-06T05:19:15.309Z]  Container app-product-service-1 Recreated 
+[2026-12-06T05:19:15.309Z]  Container app-user-service-1 Recreated 
+[2026-12-06T05:19:15.309Z]  Container app-order-service-1 Starting 
+[2026-12-06T05:19:15.309Z]  Container app-user-service-1 Starting 
+[2026-12-06T05:19:15.309Z]  Container app-product-service-1 Starting 
+[2026-12-06T05:19:15.561Z]  Container app-order-service-1 Started 
+[2026-12-06T05:19:15.561Z]  Container app-order-service-1 Waiting 
+[2026-12-06T05:19:15.812Z]  Container app-user-service-1 Started 
+[2026-12-06T05:19:15.812Z]  Container app-user-service-1 Waiting 
+[2026-12-06T05:19:16.064Z]  Container app-product-service-1 Started 
+[2026-12-06T05:19:16.064Z]  Container app-product-service-1 Waiting 
+[2026-12-06T05:19:21.264Z]  Container app-order-service-1 Healthy 
+[2026-12-06T05:19:21.265Z]  Container app-user-service-1 Healthy 
+[2026-12-06T05:19:21.265Z]  Container app-product-service-1 Healthy 
+[2026-12-06T05:19:21.265Z]  Container app-nginx-1 Waiting 
+[2026-12-06T05:19:21.265Z]  Container app-user-service-1 Waiting 
+[2026-12-06T05:19:21.265Z]  Container app-product-service-1 Waiting 
+[2026-12-06T05:19:21.265Z]  Container app-order-service-1 Waiting 
+[2026-12-06T05:19:21.817Z]  Container app-nginx-1 Healthy 
+[2026-12-06T05:19:21.817Z]  Container app-product-service-1 Healthy 
+[2026-12-06T05:19:21.817Z]  Container app-user-service-1 Healthy 
+[2026-12-06T05:19:21.817Z]  Container app-order-service-1 Healthy 
+[2026-12-06T05:19:21.817Z] Total reclaimed space: 0B
+[Pipeline] }
+[2026-12-06T05:19:21.836Z] $ ssh-agent -k
+[2026-12-06T05:19:21.844Z] unset SSH_AUTH_SOCK;
+[2026-12-06T05:19:21.844Z] unset SSH_AGENT_PID;
+[2026-12-06T05:19:21.844Z] echo Agent pid 1579 killed;
+[2026-12-06T05:19:21.845Z] [ssh-agent] Stopped.
+[Pipeline] // sshagent
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Verify)
+[Pipeline] sh
+[2026-12-06T05:19:22.240Z] + set -eu
+[2026-12-06T05:19:22.240Z] + echo GET http://56.10.135.66:8080/health
+[2026-12-06T05:19:22.240Z] GET http://56.10.135.66:8080/health
+[2026-12-06T05:19:22.240Z] + curl -fsS --retry 5 --retry-delay 3 --retry-all-errors --max-time 10 http://56.10.135.66:8080/health
+[2026-12-06T05:19:22.792Z] {"status":"ok","proxy":"nginx"}
+[2026-12-06T05:19:22.792Z] + echo
+[2026-12-06T05:19:22.792Z] 
+[2026-12-06T05:19:22.792Z] + echo GET http://56.10.135.66:8080/api/users
+[2026-12-06T05:19:22.792Z] GET http://56.10.135.66:8080/api/users
+[2026-12-06T05:19:22.792Z] + curl -fsS --retry 5 --retry-delay 3 --retry-all-errors --max-time 10 http://56.10.135.66:8080/api/users
+[2026-12-06T05:19:23.043Z] [{"id":1,"name":"Asha","email":"asha@example.com"},{"id":2,"name":"Ravi","email":"ravi@example.com"}]+ echo
+[2026-12-06T05:19:23.043Z] 
+[2026-12-06T05:19:23.043Z] + echo GET http://56.10.135.66:8080/api/products
+[2026-12-06T05:19:23.043Z] GET http://56.10.135.66:8080/api/products
+[2026-12-06T05:19:23.043Z] + curl -fsS --retry 5 --retry-delay 3 --retry-all-errors --max-time 10 http://56.10.135.66:8080/api/products
+[2026-12-06T05:19:23.043Z] [{"id":1,"name":"Keyboard","price":1500},{"id":2,"name":"Mouse","price":700}]+ echo
+[2026-12-06T05:19:23.043Z] 
+[2026-12-06T05:19:23.043Z] + echo GET http://56.10.135.66:8080/api/orders
+[2026-12-06T05:19:23.043Z] GET http://56.10.135.66:8080/api/orders
+[2026-12-06T05:19:23.043Z] + curl -fsS --retry 5 --retry-delay 3 --retry-all-errors --max-time 10 http://56.10.135.66:8080/api/orders
+[2026-12-06T05:19:23.594Z] [{"id":1,"userId":1,"productId":2,"quantity":1},{"id":2,"userId":2,"productId":1,"quantity":3}]+ echo
+[2026-12-06T05:19:23.594Z] 
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] sh
+[2026-12-06T05:19:23.957Z] + docker image rm -f user-service:7-a128414 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/user-service:7-a128414
+[2026-12-06T05:19:23.957Z] + docker image rm -f product-service:7-a128414 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/product-service:7-a128414
+[2026-12-06T05:19:23.957Z] + docker image rm -f order-service:7-a128414 757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/order-service:7-a128414
+[2026-12-06T05:19:24.207Z] + docker image prune -f
+[Pipeline] echo
+[2026-12-06T05:19:25.198Z] Pipeline succeeded for 7-a128414
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

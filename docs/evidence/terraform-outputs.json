@@ -1,0 +1,58 @@
+﻿{
+  "ec2_iam_role_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:iam::757968054473:role/revamp-intern-devops-ec2-ecr-role"
+  },
+  "ec2_instance_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "i-036b3878ea3a4d4f0"
+  },
+  "ec2_public_dns": {
+    "sensitive": false,
+    "type": "string",
+    "value": "ec2-56-10-135-66.ap-southeast-1.compute.amazonaws.com"
+  },
+  "ec2_public_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "56.10.135.66"
+  },
+  "ecr_repository_urls": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "order-service": "string",
+        "product-service": "string",
+        "user-service": "string"
+      }
+    ],
+    "value": {
+      "order-service": "757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/order-service",
+      "product-service": "757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/product-service",
+      "user-service": "757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/user-service"
+    }
+  },
+  "grafana_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "http://56.10.135.66:3000"
+  },
+  "nginx_gateway_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "http://56.10.135.66:8080"
+  },
+  "prometheus_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "http://56.10.135.66:9090"
+  },
+  "ssh_command": {
+    "sensitive": false,
+    "type": "string",
+    "value": "ssh ubuntu@56.10.135.66"
+  }
+}

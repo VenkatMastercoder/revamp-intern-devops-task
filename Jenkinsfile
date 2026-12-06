@@ -10,6 +10,7 @@ pipeline {
 
     triggers {
         githubPush()
+        pollSCM('H/5 * * * *')
     }
 
     options {
@@ -19,15 +20,20 @@ pipeline {
         buildDiscarder(logRotator(numToKeepStr: '20'))
     }
 
+    parameters {
+        string(name: 'AWS_ACCOUNT_ID', defaultValue: '', description: 'AWS account ID owning the ECR repositories')
+        string(name: 'EC2_HOST', defaultValue: '', description: 'Public IP or DNS name of the EC2 host')
+        booleanParam(name: 'PUSH_TO_ECR', defaultValue: false, description: 'Push built images to Amazon ECR')
+        booleanParam(name: 'DEPLOY_TO_EC2', defaultValue: false, description: 'Deploy built images from ECR to AWS EC2')
+    }
+
     environment {
-        // Deployment settings: edit these values for your AWS account and EC2 host
-        AWS_REGION         = 'ap-south-1'          // AWS region of the ECR repositories
-        AWS_ACCOUNT_ID     = ''                    // AWS account ID that owns the ECR repositories
-        EC2_HOST           = ''                    // Public IP or DNS name of the EC2 host
+        // Deployment settings: edit defaults or pass via parameters for your AWS account and EC2 host
+        AWS_REGION         = 'ap-southeast-1'      // AWS region of the ECR repositories
         EC2_USER           = 'ubuntu'              // SSH user on the EC2 host
         SSH_CREDENTIALS_ID = 'ec2-ssh-key'         // Jenkins credential ID (SSH private key) for the EC2 host
         APP_PORT           = '8080'                // Host port Nginx is published on
-        DEPLOY_BRANCH      = 'main'                // Only this branch is pushed and deployed
+        DEPLOY_BRANCH      = 'main'                // Only this branch is eligible for ECR push and EC2 deploy
 
         SERVICES     = 'user-service product-service order-service'
         REMOTE_DIR   = "/home/${EC2_USER}/app"
@@ -41,9 +47,10 @@ pipeline {
                 script {
                     env.GIT_SHORT = sh(script: 'git rev-parse --short=7 HEAD', returnStdout: true).trim()
                     env.IMAGE_TAG = "${env.BUILD_NUMBER}-${env.GIT_SHORT}"
-                    // Without an account ID (e.g. pull-request builds) images keep local names only
-                    if (env.AWS_ACCOUNT_ID?.trim()) {
-                        env.REGISTRY_HOST = "${env.AWS_ACCOUNT_ID.trim()}.dkr.ecr.${env.AWS_REGION}.amazonaws.com"
+                    env.EFFECTIVE_ACCOUNT_ID = params.AWS_ACCOUNT_ID?.trim() ?: ''
+                    env.EFFECTIVE_EC2_HOST   = params.EC2_HOST?.trim() ?: ''
+                    if (env.EFFECTIVE_ACCOUNT_ID) {
+                        env.REGISTRY_HOST = "${env.EFFECTIVE_ACCOUNT_ID}.dkr.ecr.${env.AWS_REGION}.amazonaws.com"
                         env.REGISTRY = "${env.REGISTRY_HOST}/"
                     } else {
                         env.REGISTRY_HOST = ''
@@ -60,9 +67,11 @@ pipeline {
         stage('Validate') {
             steps {
                 script {
-                    if (env.IS_DEPLOY_BRANCH == 'true') {
-                        if (!env.AWS_ACCOUNT_ID?.trim()) { error 'AWS_ACCOUNT_ID variable is empty' }
-                        if (!env.EC2_HOST?.trim())       { error 'EC2_HOST variable is empty' }
+                    if (params.PUSH_TO_ECR && !env.EFFECTIVE_ACCOUNT_ID) {
+                        error 'AWS_ACCOUNT_ID is required when PUSH_TO_ECR=true'
+                    }
+                    if (params.DEPLOY_TO_EC2 && (!env.EFFECTIVE_ACCOUNT_ID || !env.EFFECTIVE_EC2_HOST)) {
+                        error 'AWS_ACCOUNT_ID and EC2_HOST are required when DEPLOY_TO_EC2=true'
                     }
                 }
                 sh '''
@@ -71,8 +80,8 @@ pipeline {
                     for svc in $SERVICES; do
                         test -f "services/$svc/Dockerfile"
                         test -f "services/$svc/package-lock.json"
-                        # Syntax-check the service code without needing Node on the agent
-                        docker run --rm -v "$PWD/services/$svc:/app:ro" -w /app node:24-alpine node --check src/index.js
+                        # Stream source via stdin so syntax check works on both bare-metal and Docker-out-of-Docker agents
+                        tar -cf - -C "services/$svc" src/index.js | docker run --rm -i -w /app node:24-alpine sh -c 'tar -xf - && node --check src/index.js'
                     done
                 '''
             }
@@ -94,42 +103,56 @@ pipeline {
                 sh '''
                     set -eu
                     for svc in $SERVICES; do
-                        docker tag "$svc:$IMAGE_TAG" "${REGISTRY}$svc:$IMAGE_TAG"
-                        docker tag "$svc:$IMAGE_TAG" "${REGISTRY}$svc:latest"
+                        docker tag "$svc:$IMAGE_TAG" "${REGISTRY:-}$svc:$IMAGE_TAG"
+                        docker tag "$svc:$IMAGE_TAG" "${REGISTRY:-}$svc:latest"
                     done
                 '''
             }
         }
 
         stage('Test') {
-            environment {
-                NGINX_PORT = '0'   // random free host port, so parallel jobs never clash
-            }
             steps {
                 sh '''
                     set -eu
-                    docker compose -p "$COMPOSE_TEST" up -d --no-build --wait
-                    for path in users products orders; do
-                        echo "GET /api/$path"
-                        docker compose -p "$COMPOSE_TEST" exec -T nginx wget -q -O - "http://127.0.0.1/api/$path"
-                        echo
-                    done
-                    # Unknown paths must return 404
-                    if docker compose -p "$COMPOSE_TEST" exec -T nginx wget -q -O /dev/null http://127.0.0.1/unknown; then
-                        echo "Expected 404 for /unknown" >&2
-                        exit 1
-                    fi
+                    NET_NAME="${COMPOSE_TEST}_app"
+                    docker network create "$NET_NAME" >/dev/null
+                    docker run -d --name "${COMPOSE_TEST}-user" --network "$NET_NAME" --network-alias user-service -e PORT=3001 "user-service:$IMAGE_TAG"
+                    docker run -d --name "${COMPOSE_TEST}-product" --network "$NET_NAME" --network-alias product-service -e PORT=3002 "product-service:$IMAGE_TAG"
+                    docker run -d --name "${COMPOSE_TEST}-order" --network "$NET_NAME" --network-alias order-service -e PORT=3003 "order-service:$IMAGE_TAG"
+                    docker create --name "${COMPOSE_TEST}-nginx" --network "$NET_NAME" --network-alias nginx nginx:1.30-alpine
+                    docker cp nginx/default.conf "${COMPOSE_TEST}-nginx:/etc/nginx/conf.d/default.conf"
+                    docker start "${COMPOSE_TEST}-nginx"
+
+                    # Wait for Nginx & services inside the isolated CI network
+                    docker run --rm --network "$NET_NAME" alpine:3.20 sh -c '
+                        for i in $(seq 1 20); do
+                            wget -q -O /dev/null http://nginx/health && break
+                            sleep 1
+                        done
+                        for path in health api/users api/products api/orders; do
+                            echo "GET /$path"
+                            wget -q -O - "http://nginx/$path"
+                            echo
+                        done
+                        if wget -q -O /dev/null http://nginx/unknown; then
+                            echo "Expected 404 for /unknown" >&2
+                            exit 1
+                        fi
+                    '
                 '''
             }
             post {
                 always {
-                    sh 'docker compose -p "$COMPOSE_TEST" down -v --remove-orphans || true'
+                    sh '''
+                        docker rm -f "${COMPOSE_TEST}-nginx" "${COMPOSE_TEST}-user" "${COMPOSE_TEST}-product" "${COMPOSE_TEST}-order" >/dev/null 2>&1 || true
+                        docker network rm "${COMPOSE_TEST}_app" >/dev/null 2>&1 || true
+                    '''
                 }
             }
         }
 
         stage('Push to ECR') {
-            when { expression { env.IS_DEPLOY_BRANCH == 'true' } }
+            when { expression { env.IS_DEPLOY_BRANCH == 'true' && params.PUSH_TO_ECR } }
             steps {
                 sh '''
                     set -eu
@@ -144,13 +167,13 @@ pipeline {
         }
 
         stage('Deploy to EC2') {
-            when { expression { env.IS_DEPLOY_BRANCH == 'true' } }
+            when { expression { env.IS_DEPLOY_BRANCH == 'true' && params.DEPLOY_TO_EC2 } }
             steps {
                 sshagent(credentials: [env.SSH_CREDENTIALS_ID]) {
                     sh '''
                         set -eu
                         SSH_OPTS="-o StrictHostKeyChecking=accept-new -o ConnectTimeout=15"
-                        TARGET="$EC2_USER@$EC2_HOST"
+                        TARGET="$EC2_USER@$EFFECTIVE_EC2_HOST"
 
                         ssh $SSH_OPTS "$TARGET" "mkdir -p $REMOTE_DIR/nginx"
                         scp $SSH_OPTS docker-compose.yml "$TARGET:$REMOTE_DIR/docker-compose.yml"
@@ -194,14 +217,14 @@ REMOTE
         }
 
         stage('Verify') {
-            when { expression { env.IS_DEPLOY_BRANCH == 'true' } }
+            when { expression { env.IS_DEPLOY_BRANCH == 'true' && params.DEPLOY_TO_EC2 } }
             steps {
                 sh '''
                     set -eu
-                    for path in users products orders; do
-                        echo "GET http://$EC2_HOST:$APP_PORT/api/$path"
+                    for path in health api/users api/products api/orders; do
+                        echo "GET http://$EFFECTIVE_EC2_HOST:$APP_PORT/$path"
                         curl -fsS --retry 5 --retry-delay 3 --retry-all-errors --max-time 10 \
-                            "http://$EC2_HOST:$APP_PORT/api/$path"
+                            "http://$EFFECTIVE_EC2_HOST:$APP_PORT/$path"
                         echo
                     done
                 '''
