@@ -1,19 +1,13 @@
-node_modules/
-npm-debug.log*
-
-# Secrets and keys
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-
-# Terraform
 .terraform/
 *.tfstate
 *.tfstate.*
 *.tfvars
-!*.tfvars.example
-*.tfplan
-
+.terraform.lock.hcl
+*.pem
+*.key
+.env
+.env.*
+node_modules/
+.vscode/
 .DS_Store
+*.log
